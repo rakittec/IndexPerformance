@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>KPI Karaoke Blondo Sport Center</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ====== ROOT & DARK MODE ====== */
+    :root {
+      --bg-body: #f0f4f8;
+      --bg-card: #ffffff;
+      --bg-nav: linear-gradient(135deg, #0f172a, #1e293b);
+      --text-primary: #0f172a;
+      --text-secondary: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --bg-input: #f8fafc;
+      --bg-table-alt: #f8fafc;
+      --bg-section: #e8eff7;
+      --bg-badge: #f1f5f9;
+      --bg-notes: #fefefe;
+      --bg-modal: white;
+      --text-modal: #0f172a;
+      --text-submodal: #64748b;
+      --card-border: 1px solid rgba(226, 232, 240, 0.6);
+      --detail-bg: #f8fafc;
+    }
+
+    body.dark-mode {
+      --bg-body: #0a0f1a;
+      --bg-card: #162032;
+      --bg-nav: linear-gradient(135deg, #080c14, #121c2e);
+      --text-primary: #f1f5f9;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-color: #2d3748;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.5);
+      --bg-input: #1e293b;
+      --bg-table-alt: #1a2234;
+      --bg-section: #1e293b;
+      --bg-badge: #2d3748;
+      --bg-notes: #1a2234;
+      --bg-modal: #1a2234;
+      --text-modal: #f1f5f9;
+      --text-submodal: #94a3b8;
+      --card-border: 1px solid rgba(255, 255, 255, 0.06);
+      --detail-bg: #1a2234;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body {
+      background: var(--bg-body);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: var(--text-primary);
+    }
+
+    .navbar {
+      background: var(--bg-nav);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .nav-brand i {
+      font-size: 1.2rem;
+      color: #fcd34d;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 30px;
+      transition: 0.3s;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .nav-links a.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      background: #475569;
+      border: none;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.65rem;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-dark:hover {
+      transform: scale(1.05);
+      background: #64748b;
+    }
+    .btn-dark.dark-on {
+      background: #fcd34d;
+      color: #0f172a;
+    }
+    .btn-dark.dark-on:hover {
+      background: #fbbf24;
+    }
+    .btn-slide-toggle {
+      background: #059669;
+      border: none;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.65rem;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-slide-toggle:hover {
+      transform: scale(1.05);
+      background: #047857;
+    }
+    .btn-slide-toggle.off {
+      background: #6b7280;
+    }
+    .btn-slide-toggle.off:hover {
+      background: #4b5563;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(4px, 4px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(4px, -4px);
+    }
+
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      padding: 10px 0 6px;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 0 0 12px 12px;
+    }
+    .nav-mobile.open {
+      display: flex;
+    }
+    .nav-mobile a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-mobile a:hover,
+    .nav-mobile a.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .navbar {
+        padding: 0 12px;
+        min-height: 50px;
+      }
+      .nav-brand {
+        font-size: 0.8rem;
+      }
+      .user-menu .btn-dark,
+      .user-menu .btn-slide-toggle,
+      .user-menu .backup-info {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+      }
+      .user-menu .btn-db {
+        font-size: 0.55rem;
+        padding: 2px 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 0 8px;
+        min-height: 46px;
+      }
+      .nav-brand {
+        font-size: 0.7rem;
+      }
+      .user-menu .btn-dark,
+      .user-menu .btn-slide-toggle,
+      .user-menu .backup-info {
+        font-size: 0.5rem;
+        padding: 2px 6px;
+      }
+      .user-menu .btn-db {
+        font-size: 0.5rem;
+        padding: 2px 6px;
+      }
+      .hamburger span {
+        width: 18px;
+        height: 2px;
+      }
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px 24px;
+      max-width: 1500px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: var(--card-border);
+      transition: 0.3s;
+      color: var(--text-primary);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 i {
+      color: #2563eb;
+    }
+    .summary-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .badge-stat {
+      background: var(--bg-card);
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+      color: var(--text-primary);
+    }
+    .badge-stat:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .badge-stat .value {
+      font-size: 1.4rem;
+      display: block;
+      margin-top: 4px;
+    }
+    .badge-stat .label {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .date-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 16px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+    .date-selector label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .date-selector input,
+    .date-selector select {
+      padding: 6px 12px;
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      background: var(--bg-input);
+      color: var(--text-primary);
+    }
+    .btn-print {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: 0.3s;
+    }
+    body.dark-mode .btn-print {
+      background: #2d3748;
+      color: #f1f5f9;
+    }
+    .btn-print:hover {
+      opacity: 0.85;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 8px;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .btn-primary.small {
+      width: auto;
+      padding: 6px 18px;
+      font-size: 0.8rem;
+    }
+    .btn-save-kpi {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+    .btn-save-kpi:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      color: var(--text-primary);
+    }
+    th {
+      background: #1e3a5f;
+      color: white;
+      padding: 4px 3px;
+      text-align: center;
+      border: 1px solid #2c5282;
+      white-space: nowrap;
+    }
+    td {
+      padding: 3px 3px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+    tbody tr:nth-child(even) td {
+      background: var(--bg-table-alt);
+    }
+    td.nama-room,
+    td.nama-kerusakan,
+    td.tindakan {
+      text-align: left;
+      padding-left: 5px;
+    }
+    td[contenteditable="true"] {
+      background-color: var(--bg-input);
+      cursor: text;
+    }
+    td[contenteditable="true"]:hover {
+      background-color: var(--border-color);
+    }
+    .scroll-table {
+      overflow-x: auto;
+    }
+
+    .detail-modern {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .detail-modern {
+        grid-template-columns: 1fr;
+      }
+    }
+    .detail-card {
+      background: var(--detail-bg);
+      border-radius: 16px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-color);
+      transition: 0.3s;
+    }
+    .detail-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .detail-card .d-cat {
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detail-card .d-cat i {
+      color: #2563eb;
+    }
+    .detail-card .d-comp {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.8rem;
+    }
+    .detail-card .d-comp:last-child {
+      border-bottom: none;
+    }
+    .detail-card .d-comp .d-name {
+      color: var(--text-secondary);
+    }
+    .detail-card .d-comp .d-score {
+      font-weight: 700;
+    }
+    .detail-card .d-avg {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 2px solid var(--border-color);
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .checklist-table-wrap {
+      overflow-x: auto;
+      margin: 4px 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .checklist-table-wrap table {
+      min-width: 800px;
+      font-size: 9px;
+    }
+    .checklist-table-wrap table th {
+      background: #1e3a5f;
+      color: white;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid #2c5282;
+      white-space: nowrap;
+      font-size: 8px;
+    }
+    .checklist-table-wrap table td {
+      padding: 3px 3px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      vertical-align: middle;
+      font-size: 9px;
+      color: var(--text-primary);
+    }
+    .checklist-table-wrap table td[contenteditable="true"] {
+      background-color: var(--bg-input);
+      cursor: text;
+      min-width: 60px;
+    }
+    .checklist-table-wrap table td[contenteditable="true"]:hover {
+      background-color: var(--border-color);
+    }
+    .check-group {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .check-group label {
+      cursor: pointer;
+      font-size: 8px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    input[type="checkbox"] {
+      transform: scale(0.7);
+      accent-color: #1e3a5f;
+      cursor: pointer;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-section);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 16px 0 8px;
+      border-left: 5px solid #c9a227;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .section-title .action-btns {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .btn-col-mass {
+      background: #1e3a5f;
+      color: white;
+      border: none;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.55rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn-col-mass:hover {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+    .btn-col-mass.b {
+      background: #059669;
+    }
+    .btn-col-mass.r {
+      background: #dc2626;
+    }
+    .btn-col-mass.reset {
+      background: #6b7280;
+    }
+    .notes-box {
+      border: 1px dashed var(--border-color);
+      background: var(--bg-notes);
+      padding: 10px;
+      border-radius: 8px;
+      min-height: 50px;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .signature-box {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .sign-item {
+      width: 150px;
+      text-align: center;
+    }
+    .sign-line {
+      border-bottom: 1px solid var(--text-secondary);
+      margin: 20px 0 4px;
+    }
+    .edit-hint {
+      font-size: 8px;
+      color: #c9a227;
+      margin-top: 2px;
+      font-style: italic;
+    }
+    .recap-table td {
+      text-align: left;
+      padding: 4px 6px;
+    }
+    .db-buttons {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #fileInput,
+    #excelInput {
+      display: none;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.4s ease;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    body.dark-mode .toast {
+      background: #1a2234;
+    }
+    .toast.success {
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+    .toast.error {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+    .toast.info {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+    .toast i {
+      font-size: 1.1rem;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    .chart-container {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .chart-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .stat-icon {
+      font-size: 1.8rem;
+      opacity: 0.6;
+    }
+    .badge-stat .stat-icon {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 2px;
+      opacity: 0.4;
+    }
+    .kpi-score-input {
+      width: 46px;
+      padding: 2px 4px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      transition: 0.3s;
+      background: var(--bg-input);
+      color: var(--text-primary);
+    }
+    .kpi-score-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .kpi-score-input.good {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+    }
+    body.dark-mode .kpi-score-input.good {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+    .kpi-score-input.medium {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    body.dark-mode .kpi-score-input.medium {
+      background: #78350f;
+      border-color: #fbbf24;
+      color: #fcd34d;
+    }
+    .kpi-score-input.bad {
+      background: #fecaca;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    body.dark-mode .kpi-score-input.bad {
+      background: #7f1d1d;
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+    .week-range-display {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-badge);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    .room-custom {
+      background: #f0f7ff !important;
+      border-left: 3px solid #2563eb;
+    }
+    body.dark-mode .room-custom {
+      background: #1e2a4a !important;
+    }
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .backup-info {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      background: var(--bg-badge);
+      padding: 3px 10px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .drive-link {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      background: var(--bg-badge);
+      padding: 2px 10px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+    .drive-link:hover {
+      background: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .recap-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .recap-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-table-alt);
+      border-left: 4px solid #f59e0b;
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .recap-mini-item .r-perangkat {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .recap-mini-item .r-desc {
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      flex: 1;
+      min-width: 100px;
+    }
+    .recap-mini-item .r-prio {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 10px;
+      border-radius: 30px;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .recap-mini-item .r-prio.sedang {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .recap-mini-item .r-status {
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 1px 10px;
+      border-radius: 30px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .recap-mini-item .r-status.proses {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    body.dark-mode .recap-mini-item .r-prio {
+      background: #7f1d1d;
+      color: #fca5a5;
+    }
+    body.dark-mode .recap-mini-item .r-prio.sedang {
+      background: #78350f;
+      color: #fcd34d;
+    }
+    body.dark-mode .recap-mini-item .r-status {
+      background: #1e3a5f;
+      color: #93c5fd;
+    }
+    body.dark-mode .recap-mini-item .r-status.proses {
+      background: #78350f;
+      color: #fcd34d;
+    }
+
+    .trend-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .trend-up {
+      color: #059669;
+    }
+    .trend-down {
+      color: #dc2626;
+    }
+    .trend-flat {
+      color: #6b7280;
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.8s ease forwards;
+    }
+    @keyframes slideFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateX(30px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @media print {
+      .navbar,
+      .btn-login,
+      .btn-logout,
+      .nav-links,
+      .nav-mobile,
+      .hamburger,
+      .date-selector button,
+      .btn-print,
+      .db-buttons,
+      .btn-save-kpi,
+      .no-print,
+      .btn-col-mass,
+      .section-title .action-btns,
+      #fileInput,
+      #excelInput,
+      .btn-dark,
+      .btn-slide-toggle {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+      td[contenteditable="true"] {
+        background-color: #fff !important;
+      }
+      th {
+        background-color: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      .chart-container {
+        height: 200px !important;
+      }
+      body.dark-mode {
+        --bg-body: white;
+        --bg-card: white;
+        --text-primary: #0f172a;
+        --text-secondary: #1e293b;
+        --border-color: #e2e8f0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand"><i class="fas fa-microphone-alt"></i> KPI Karaoke BSC</div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links">
+      <a class="active" id="navDashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a id="navInput"><i class="fas fa-edit"></i> Input Data</a>
+      <a id="navChecklist"><i class="fas fa-clipboard-check"></i> Checklist IT</a>
+    </div>
+    <div class="user-menu">
+      <button class="btn-dark" id="darkModeToggle"><i class="fas fa-moon"></i> <span id="darkModeLabel">Dark</span></button>
+      <button class="btn-slide-toggle off" id="slideToggle"><i class="fas fa-play"></i> <span id="slideLabel">Auto-Slide</span></button>
+      <span id="backupInfo" class="backup-info"><i class="fas fa-database"></i> <span id="backupCount">0</span> hari</span>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a class="active" id="navDashboardMobile"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a id="navInputMobile"><i class="fas fa-edit"></i> Input Data</a>
+    <a id="navChecklistMobile"><i class="fas fa-clipboard-check"></i> Checklist IT</a>
+  </div>
+
+  <div class="main-content" id="appContent">
+    <div id="dashboardView">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h1 style="font-size:1.2rem; color:var(--text-primary); display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <i class="fas fa-chart-line" style="color:#2563eb;"></i> Dashboard KPI
+          <a href="https://drive.google.com/drive/folders/1N82NlPzy17r9Tn4aiaVnOcmipC3ZjI8D?usp=drive_link" target="_blank" class="drive-link">
+            <i class="fab fa-google-drive"></i> Drive
+          </a>
+        </h1>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="badge-stat" style="background:var(--bg-badge); border-color:var(--border-color); padding:6px 14px; font-size:0.7rem;">
+            <i class="far fa-calendar-alt"></i> <span id="currentDateDisplay"></span>
+          </span>
+          <div class="db-buttons">
+            <button class="btn-db excel" onclick="exportAllToExcel()" style="background:#217346;color:white;border:none;padding:3px 10px;border-radius:30px;font-weight:600;cursor:pointer;font-size:0.65rem;transition:0.3s;white-space:nowrap;"><i class="fas fa-file-excel"></i> Export Excel</button>
+            <button class="btn-db import" onclick="document.getElementById('excelInput').click()" style="background:#2563eb;color:white;border:none;padding:3px 10px;border-radius:30px;font-weight:600;cursor:pointer;font-size:0.65rem;transition:0.3s;white-space:nowrap;"><i class="fas fa-file-import"></i> Import Excel</button>
+            <button class="btn-db export" onclick="exportAllToJSON()" style="background:#059669;color:white;border:none;padding:3px 10px;border-radius:30px;font-weight:600;cursor:pointer;font-size:0.65rem;transition:0.3s;white-space:nowrap;"><i class="fas fa-download"></i> Export JSON</button>
+            <button class="btn-db import" onclick="document.getElementById('fileInput').click()" style="background:#2563eb;color:white;border:none;padding:3px 10px;border-radius:30px;font-weight:600;cursor:pointer;font-size:0.65rem;transition:0.3s;white-space:nowrap;"><i class="fas fa-upload"></i> Import JSON</button>
+            <input type="file" id="fileInput" accept=".json" onchange="importAllFromJSON(event)">
+            <input type="file" id="excelInput" accept=".xlsx,.xls" onchange="importAllFromExcel(event)">
+          </div>
+        </div>
+      </div>
+
+      <div id="pageDashboard">
+        <div class="date-selector">
+          <label><i class="fas fa-calendar-week"></i> Minggu:</label>
+          <select id="dashboardWeekPicker">
+            <option value="">-- Pilih Minggu --</option>
+          </select>
+          <label><i class="fas fa-calendar-alt"></i> Bulan:</label>
+          <select id="dashboardMonthPicker">
+            <option value="">-- Pilih Bulan --</option>
+          </select>
+          <button class="btn-primary small" id="loadDateBtn"><i class="fas fa-sync-alt"></i> Tampilkan</button>
+          <span id="weekRangeDisplay" class="week-range-display"></span>
+          <button class="btn-print" id="printDashboardBtn"><i class="fas fa-print"></i> Cetak</button>
+          <button class="btn-primary small" id="staticMonthBtn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);"><i class="fas fa-calendar-alt"></i> Lihat Bulan (Statik)</button>
+        </div>
+
+        <div class="summary-mini" id="summaryCardsContainer"></div>
+
+        <div id="trendIndicatorContainer" style="margin-bottom:12px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 16px; background:var(--bg-card); border-radius:16px; border:1px solid var(--border-color);">
+          <span style="font-weight:600; font-size:0.85rem; color:var(--text-secondary);"><i class="fas fa-chart-simple"></i> Tren Perubahan:</span>
+          <span id="trendText" style="font-size:0.9rem;">Memuat...</span>
+          <span style="margin-left:auto; font-size:0.7rem; color:var(--text-muted);" id="slideStatus">⏸ Statik</span>
+        </div>
+
+        <div class="chart-grid-2">
+          <div class="card">
+            <h3><i class="fas fa-chart-bar"></i> Skor per Room</h3>
+            <div class="chart-container"><canvas id="roomChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-chart-radar"></i> Kategori per Room</h3>
+            <div class="chart-container"><canvas id="radarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-chart-doughnut"></i> Distribusi Kategori</h3>
+            <div class="chart-container"><canvas id="doughnutChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-chart-line"></i> Tren Perbandingan</h3>
+            <div class="chart-container"><canvas id="trendChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card" id="checklistRecapCard">
+          <h3><i class="fas fa-clipboard-list" style="color:#f59e0b;"></i> Checklist Recap</h3>
+          <div class="recap-mini-list" id="recapMiniList">
+            <p style="color:var(--text-muted); font-size:0.8rem;">Memuat data recap...</p>
+          </div>
+        </div>
+
+        <div class="card" id="printableDetail">
+          <h3><i class="fas fa-search"></i> Detail Room <span style="font-size:0.65rem;font-weight:400;color:var(--text-muted);">— Klik bar chart untuk detail</span></h3>
+          <select id="quickRoomSelect" style="margin:6px 0;padding:6px 14px;border-radius:30px;border:2px solid var(--border-color);font-size:0.85rem;background:var(--bg-input);color:var(--text-primary);min-width:150px;"></select>
+          <div id="quickDetailModern" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div id="pageInput" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="font-size:1rem; color:var(--text-primary);"><i class="fas fa-edit" style="color:#2563eb;"></i> Input Data KPI Room</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>
+          </div>
+        </div>
+
+        <div class="date-selector" style="margin-top:4px;">
+          <label><i class="fas fa-calendar-plus"></i> Tanggal:</label>
+          <input type="date" id="inputDatePicker">
+          <button class="btn-primary small" id="loadInputDataBtn"><i class="fas fa-download"></i> Muat Data</button>
+          <button class="btn-save-kpi" id="saveInputDataBtn"><i class="fas fa-save"></i> Simpan Semua</button>
+        </div>
+
+        <div class="edit-hint">✏️ Isi nilai 0-100 untuk setiap komponen. Hijau (≥80), Kuning (60-79), Merah (&lt;60). Default: 100</div>
+
+        <div class="scroll-table">
+          <table id="kpi-input-table">
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:8%;">Room</th>
+                <th style="width:5%;">Komputer</th>
+                <th style="width:5%;">Mouse</th>
+                <th style="width:5%;">Keyboard</th>
+                <th style="width:5%;">Monitor</th>
+                <th style="width:5%;">Smart TV</th>
+                <th style="width:5%;">Dzone</th>
+                <th style="width:5%;">Power Audio</th>
+                <th style="width:5%;">Mic</th>
+                <th style="width:5%;">Audio Proc</th>
+                <th style="width:5%;">Speaker</th>
+                <th style="width:5%;">Woofer</th>
+                <th style="width:5%;">Sofa</th>
+                <th style="width:5%;">Meja</th>
+                <th style="width:5%;">Kamar Mandi</th>
+                <th style="width:5%;">Kebersihan</th>
+                <th style="width:5%;">Interior</th>
+                <th style="width:4%;">Rata²</th>
+              </tr>
+            </thead>
+            <tbody id="kpi-input-body"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; text-align:center;">
+          <button class="btn-save-kpi" id="saveInputDataBtn2"><i class="fas fa-save"></i> Simpan Semua Data</button>
+        </div>
+      </div>
+
+      <div id="pageChecklist" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <h2 style="font-size:1rem; color:var(--text-primary);"><i class="fas fa-clipboard-check" style="color:#2563eb;"></i> Laporan Pengecekan Perangkat IT</h2>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="btn-print" id="printChecklistBtn"><i class="fas fa-print"></i> Cetak</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 8px; padding:10px 14px; background:var(--bg-card); border-radius:12px; border:1px solid var(--border-color);">
+          <label style="font-size:0.75rem; font-weight:500; color:var(--text-secondary);">Lokasi: <input type="text" id="checklistLokasi" value="Karaoke BSC Blondo" style="padding:2px 10px;border-radius:20px;border:1px solid var(--border-color);font-size:0.75rem;background:var(--bg-input);color:var(--text-primary);"></label>
+          <label style="font-size:0.75rem; font-weight:500; color:var(--text-secondary);">Mulai: <input type="date" id="checklistStartDate" style="padding:2px 10px;border-radius:20px;border:1px solid var(--border-color);font-size:0.75rem;background:var(--bg-input);color:var(--text-primary);"></label>
+          <label style="font-size:0.75rem; font-weight:500; color:var(--text-secondary);">Selesai: <input type="date" id="checklistEndDate" style="padding:2px 10px;border-radius:20px;border:1px solid var(--border-color);font-size:0.75rem;background:var(--bg-input);color:var(--text-primary);"></label>
+          <label style="font-size:0.75rem; font-weight:500; color:var(--text-secondary);">Pemeriksa: <input type="text" id="checklistPemeriksa" style="padding:2px 10px;border-radius:20px;border:1px solid var(--border-color);font-size:0.75rem;background:var(--bg-input);color:var(--text-primary);"></label>
+        </div>
+
+        <div class="section-title">
+          <span>A. KOMPUTER ROOM (21 Unit)</span>
+          <span class="action-btns">
+            <button class="btn-col-mass b" onclick="massCheckColumn('komputer','B')">✔ B</button>
+            <button class="btn-col-mass r" onclick="massCheckColumn('komputer','R')">✖ R</button>
+            <button class="btn-col-mass reset" onclick="massCheckColumn('komputer','reset')">↺</button>
+          </span>
+        </div>
+        <div class="edit-hint">✏️ Klik teks untuk edit nama room, kerusakan, dan tindakan. <span style="color:#2563eb;">💡 B=Baik, R=Rusak</span></div>
+        <div class="checklist-table-wrap">
+          <table id="komputer-room-table">
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:8%;">Nama Room</th>
+                <th style="width:5%;">RAM</th>
+                <th style="width:5%;">Storage</th>
+                <th style="width:5%;">Mobo</th>
+                <th style="width:5%;">PSU</th>
+                <th style="width:5%;">Mouse</th>
+                <th style="width:5%;">Keyboard</th>
+                <th style="width:5%;">Monitor</th>
+                <th style="width:5%;">TV</th>
+                <th style="width:5%;">HDMI</th>
+                <th style="width:15%;">Kerusakan</th>
+                <th style="width:15%;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="komputer-room-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <span>B. KOMPUTER KASIR (3 Unit)</span>
+          <span class="action-btns">
+            <button class="btn-col-mass b" onclick="massCheckColumn('kasir','B')">✔ B</button>
+            <button class="btn-col-mass r" onclick="massCheckColumn('kasir','R')">✖ R</button>
+            <button class="btn-col-mass reset" onclick="massCheckColumn('kasir','reset')">↺</button>
+          </span>
+        </div>
+        <div class="checklist-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:10%;">Nama PC</th>
+                <th style="width:6%;">RAM</th>
+                <th style="width:6%;">Storage</th>
+                <th style="width:6%;">Mobo</th>
+                <th style="width:6%;">PSU</th>
+                <th style="width:6%;">Mouse</th>
+                <th style="width:6%;">Keyboard</th>
+                <th style="width:6%;">Monitor</th>
+                <th style="width:15%;">Kerusakan</th>
+                <th style="width:15%;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="kasir-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <span>C. SERVER (1 Unit)</span>
+          <span class="action-btns">
+            <button class="btn-col-mass b" onclick="massCheckColumn('server','B')">✔ B</button>
+            <button class="btn-col-mass r" onclick="massCheckColumn('server','R')">✖ R</button>
+            <button class="btn-col-mass reset" onclick="massCheckColumn('server','reset')">↺</button>
+          </span>
+        </div>
+        <div class="checklist-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:10%;">Nama Server</th>
+                <th style="width:6%;">RAM</th>
+                <th style="width:6%;">Storage</th>
+                <th style="width:6%;">Mobo</th>
+                <th style="width:6%;">PSU</th>
+                <th style="width:6%;">Mouse</th>
+                <th style="width:6%;">Keyboard</th>
+                <th style="width:6%;">Monitor</th>
+                <th style="width:15%;">Kerusakan</th>
+                <th style="width:15%;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="server-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-title">
+          <span>D. PERANGKAT JARINGAN &amp; CCTV</span>
+          <span class="action-btns">
+            <button class="btn-col-mass b" onclick="massCheckColumn('jaringan','B')">✔ B</button>
+            <button class="btn-col-mass r" onclick="massCheckColumn('jaringan','R')">✖ R</button>
+            <button class="btn-col-mass reset" onclick="massCheckColumn('jaringan','reset')">↺</button>
+          </span>
+        </div>
+        <div class="checklist-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:12%;">Perangkat</th>
+                <th style="width:15%;">Item Dicek</th>
+                <th style="width:10%;">Kondisi</th>
+                <th style="width:15%;">Kerusakan</th>
+                <th style="width:15%;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="jaringan-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size:8px; color:var(--text-muted); margin:-2px 0 4px;">* B = Baik, R = Rusak/bermasalah.</p>
+
+        <div class="section-title">E. REKAPITULASI KERUSAKAN &amp; TINDAK LANJUT</div>
+        <div class="checklist-table-wrap">
+          <table class="recap-table">
+            <thead>
+              <tr>
+                <th style="width:3%;">No</th>
+                <th style="width:12%;">Perangkat</th>
+                <th style="width:12%;">Komponen Rusak</th>
+                <th style="width:20%;">Deskripsi</th>
+                <th style="width:8%;">Prioritas</th>
+                <th style="width:15%;">Tindakan</th>
+                <th style="width:10%;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size:8px; color:var(--text-muted);">* Prioritas: T=Tinggi, S=Sedang, R=Rendah. Klik teks untuk edit.</p>
+
+        <div class="section-title">F. CATATAN TAMBAHAN</div>
+        <div class="notes-box" contenteditable="true" id="checklistNotes">......................................................</div>
+
+        <div class="signature-box">
+          <div class="sign-item">
+            <div class="sign-line"></div>
+            <strong style="font-size:0.85rem; color:var(--text-secondary);">Diperiksa Oleh,</strong><br style="font-size:0.75rem; color:var(--text-muted);">IT Technical
+          </div>
+          <div class="sign-item">
+            <div class="sign-line"></div>
+            <strong style="font-size:0.85rem; color:var(--text-secondary);">Disetujui Oleh,</strong><br style="font-size:0.75rem; color:var(--text-muted);">Manager / Supervisor
+          </div>
+        </div>
+
+        <div class="no-print" style="text-align:center; margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Cetak / PDF</button>
+          <button id="saveChecklistBtn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;border:none;padding:8px 22px;border-radius:30px;font-weight:700;cursor:pointer;font-size:0.85rem;transition:0.3s;">
+            <i class="fas fa-save"></i> Simpan Checklist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ==================== KONFIGURASI ====================
+      const STORAGE_KPI = 'kpi_daily_data_v8';
+      const STORAGE_CHECKLIST = 'it_checklist_full_v5';
+
+      const ROOMS = Array.from({ length: 20 }, (_, i) => ({
+        id: i + 1,
+        name: i === 19 ? 'Room 20 (R. Big)' : `Room ${String(i+1).padStart(2,'0')}`
+      }));
+
+      const CHECKLIST_ROOMS = [
+        ...Array.from({ length: 19 }, (_, i) => ({ id: i + 1, name: `Room ${String(i+1).padStart(2,'0')}` })),
+        { id: 20, name: 'Room 20 (R.Big)' },
+        { id: 21, name: 'Custom Room', isCustom: true }
+      ];
+
+      const KPI_CATEGORIES = {
+        'IT': ['Komputer', 'Mouse', 'Keyboard', 'Monitor', 'Smart TV', 'Software Dzone Karaoke'],
+        'Audio': ['Power Audio', 'Mic', 'Audio Processor/Amplifier', 'Speaker', 'Woofer'],
+        'Furnitur': ['Sofa', 'Meja', 'Kamar Mandi'],
+        'Kebersihan': ['Kebersihan Umum'],
+        'Interior': ['Interior Ruangan']
+      };
+
+      const KPI_COMPONENTS = [
+        'Komputer', 'Mouse', 'Keyboard', 'Monitor', 'Smart TV', 'Software Dzone Karaoke',
+        'Power Audio', 'Mic', 'Audio Processor/Amplifier', 'Speaker', 'Woofer',
+        'Sofa', 'Meja', 'Kamar Mandi',
+        'Kebersihan Umum',
+        'Interior Ruangan'
+      ];
+
+      const DEFAULT_SCORE = 100;
+
+      // ==================== STATE ====================
+      let allKpiData = {};
+      let checklistData = {};
+      let isDarkMode = localStorage.getItem('kpi_dark_mode') === 'true';
+      let isSlideActive = false;
+      let slideInterval = null;
+      let slideIndex = 0;
+      let slideWeeks = [];
+      let charts = {};
+      let currentWeek = null;
+      let currentYear = new Date().getFullYear();
+
+      // ==================== HAMBURGER ====================
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMobile = document.getElementById('navMobile');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navMobile.classList.toggle('open');
+      });
+
+      document.querySelectorAll('#navMobile a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          navMobile.classList.remove('open');
+        });
+      });
+
+      // ==================== DARK MODE ====================
+      function applyDarkMode(enabled) {
+        if (enabled) {
+          document.body.classList.add('dark-mode');
+          document.getElementById('darkModeToggle').classList.add('dark-on');
+          document.getElementById('darkModeLabel').textContent = 'Light';
+          document.getElementById('darkModeToggle').innerHTML = '<i class="fas fa-sun"></i> <span id="darkModeLabel">Light</span>';
+        } else {
+          document.body.classList.remove('dark-mode');
+          document.getElementById('darkModeToggle').classList.remove('dark-on');
+          document.getElementById('darkModeLabel').textContent = 'Dark';
+          document.getElementById('darkModeToggle').innerHTML = '<i class="fas fa-moon"></i> <span id="darkModeLabel">Dark</span>';
+        }
+        localStorage.setItem('kpi_dark_mode', enabled ? 'true' : 'false');
+        if (charts && Object.keys(charts).length > 0) {
+          Object.values(charts).forEach(chart => {
+            if (chart && chart.update) chart.update();
+          });
+        }
+      }
+
+      document.getElementById('darkModeToggle').addEventListener('click', function() {
+        isDarkMode = !isDarkMode;
+        applyDarkMode(isDarkMode);
+      });
+
+      // ==================== SLIDE TOGGLE ====================
+      function toggleSlide() {
+        isSlideActive = !isSlideActive;
+        const btn = document.getElementById('slideToggle');
+        const label = document.getElementById('slideLabel');
+        const status = document.getElementById('slideStatus');
+        if (isSlideActive) {
+          btn.classList.remove('off');
+          label.textContent = 'Stop Slide';
+          btn.innerHTML = '<i class="fas fa-pause"></i> <span id="slideLabel">Stop Slide</span>';
+          status.textContent = '▶ Auto-Slide Aktif';
+          startSlide();
+        } else {
+          btn.classList.add('off');
+          label.textContent = 'Auto-Slide';
+          btn.innerHTML = '<i class="fas fa-play"></i> <span id="slideLabel">Auto-Slide</span>';
+          status.textContent = '⏸ Statik';
+          stopSlide();
+        }
+      }
+
+      document.getElementById('slideToggle').addEventListener('click', toggleSlide);
+
+      function startSlide() {
+        stopSlide();
+        const weekSel = document.getElementById('dashboardWeekPicker');
+        const options = weekSel.querySelectorAll('option');
+        slideWeeks = [];
+        options.forEach(opt => {
+          if (opt.value) slideWeeks.push(opt.value);
+        });
+        if (slideWeeks.length === 0) {
+          isSlideActive = false;
+          document.getElementById('slideToggle').click();
+          return;
+        }
+        slideIndex = 0;
+        slideInterval = setInterval(() => {
+          slideIndex = (slideIndex + 1) % slideWeeks.length;
+          const weekVal = slideWeeks[slideIndex];
+          document.getElementById('dashboardWeekPicker').value = weekVal;
+          document.getElementById('dashboardMonthPicker').value = '';
+          renderDashboard();
+          document.querySelectorAll('.card').forEach((card, i) => {
+            card.style.animation = 'none';
+            setTimeout(() => {
+              card.style.animation = 'slideFadeIn 0.6s ease forwards';
+            }, i * 50);
+          });
+        }, 5000);
+      }
+
+      function stopSlide() {
+        if (slideInterval) {
+          clearInterval(slideInterval);
+          slideInterval = null;
+        }
+      }
+
+      // ==================== TOAST ====================
+      function showToast(msg, type = 'success') {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        const t = document.createElement('div');
+        t.className = `toast ${type}`;
+        t.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> ${msg}`;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 4000);
+      }
+
+      // ==================== LOAD/SAVE ====================
+      function loadData() {
+        try {
+          const k = localStorage.getItem(STORAGE_KPI);
+          if (k) {
+            allKpiData = JSON.parse(k);
+          } else {
+            allKpiData = {};
+            const today = new Date().toISOString().split('T')[0];
+            allKpiData[today] = {};
+            ROOMS.forEach(r => {
+              const inds = [];
+              Object.entries(KPI_CATEGORIES).forEach(([cat, comps]) => {
+                comps.forEach(c => inds.push({ category: cat, component: c, score: DEFAULT_SCORE }));
+              });
+              allKpiData[today][r.id] = { roomId: r.id, roomName: r.name, indicators: inds };
+            });
+            saveKpi();
+          }
+
+          const c = localStorage.getItem(STORAGE_CHECKLIST);
+          if (c) {
+            checklistData = JSON.parse(c);
+          } else {
+            resetChecklistData();
+            saveChecklistSilent();
+          }
+
+          updateBackupCount();
+
+        } catch (e) {
+          console.error('Load data error:', e);
+          resetChecklistData();
+          const today = new Date().toISOString().split('T')[0];
+          allKpiData = {};
+          allKpiData[today] = {};
+          ROOMS.forEach(r => {
+            const inds = [];
+            Object.entries(KPI_CATEGORIES).forEach(([cat, comps]) => {
+              comps.forEach(c => inds.push({ category: cat, component: c, score: DEFAULT_SCORE }));
+            });
+            allKpiData[today][r.id] = { roomId: r.id, roomName: r.name, indicators: inds };
+          });
+          saveKpi();
+        }
+      }
+
+      function updateBackupCount() {
+        const count = Object.keys(allKpiData).length;
+        document.getElementById('backupCount').textContent = count;
+        document.getElementById('backupInfo').style.display = 'inline-flex';
+      }
+
+      function resetChecklistData() {
+        checklistData = {
+          lokasi: 'Karaoke BSC Blondo',
+          startDate: '',
+          endDate: '',
+          pemeriksa: '',
+          notes: '',
+          komputerRoom: {},
+          kasir: {},
+          server: {},
+          jaringan: {},
+          recap: {}
+        };
+      }
+
+      function saveKpi() {
+        try {
+          localStorage.setItem(STORAGE_KPI, JSON.stringify(allKpiData));
+          updateBackupCount();
+          return true;
+        } catch (e) {
+          console.error('Save KPI error:', e);
+          return false;
+        }
+      }
+
+      function saveChecklistSilent() {
+        try {
+          localStorage.setItem(STORAGE_CHECKLIST, JSON.stringify(checklistData));
+          return true;
+        } catch (e) {
+          console.error('Save checklist error:', e);
+          return false;
+        }
+      }
+
+      function getDateData(date) {
+        if (!date) date = new Date().toISOString().split('T')[0];
+        if (!allKpiData[date]) {
+          allKpiData[date] = {};
+          ROOMS.forEach(r => {
+            const inds = [];
+            Object.entries(KPI_CATEGORIES).forEach(([cat, comps]) => {
+              comps.forEach(c => inds.push({ category: cat, component: c, score: DEFAULT_SCORE }));
+            });
+            allKpiData[date][r.id] = { roomId: r.id, roomName: r.name, indicators: inds };
+          });
+          saveKpi();
+        }
+        return allKpiData[date];
+      }
+
+      // ==================== WEEK HELPERS ====================
+      function getWeekNumber(d) {
+        d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return weekNo;
+      }
+
+      function getWeekStartDate(year, week) {
+        const d = new Date(year, 0, 1);
+        d.setDate(d.getDate() + (week - 1) * 7);
+        const day = d.getDay() || 7;
+        d.setDate(d.getDate() - day + 1);
+        return d;
+      }
+
+      function getWeekRange(week, year) {
+        const start = getWeekStartDate(year, week);
+        const end = new Date(start);
+        end.setDate(end.getDate() + 6);
+        return { start, end };
+      }
+
+      function getDaysInWeek(week, year) {
+        const { start, end } = getWeekRange(week, year);
+        const days = [];
+        const d = new Date(start);
+        while (d <= end) {
+          const dateStr = d.toISOString().split('T')[0];
+          if (allKpiData[dateStr]) {
+            days.push(dateStr);
+          }
+          d.setDate(d.getDate() + 1);
+        }
+        return days;
+      }
+
+      function getWeekAvg(week, year) {
+        const days = getDaysInWeek(week, year);
+        if (!days.length) return 0;
+        let sum = 0,
+          cnt = 0;
+        days.forEach(d => {
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => { sum += (i.score || 0);
+                cnt++; });
+            }
+          });
+        });
+        return cnt ? (sum / cnt) : 0;
+      }
+
+      function getWeekCategoryAvg(week, year, cat) {
+        const days = getDaysInWeek(week, year);
+        if (!days.length) return 0;
+        let sum = 0,
+          cnt = 0;
+        days.forEach(d => {
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => {
+                if (i.category === cat) {
+                  sum += (i.score || 0);
+                  cnt++;
+                }
+              });
+            }
+          });
+        });
+        return cnt ? (sum / cnt) : 0;
+      }
+
+      function getWeekRoomAvg(week, year, roomId) {
+        const days = getDaysInWeek(week, year);
+        if (!days.length) return 0;
+        let sum = 0,
+          cnt = 0;
+        days.forEach(d => {
+          const room = allKpiData[d]?.[roomId];
+          if (room && room.indicators) {
+            room.indicators.forEach(i => { sum += (i.score || 0);
+              cnt++; });
+          }
+        });
+        return cnt ? (sum / cnt) : 0;
+      }
+
+      function getWeekRoomCategoryAvg(week, year, roomId, cat) {
+        const days = getDaysInWeek(week, year);
+        if (!days.length) return 0;
+        let sum = 0,
+          cnt = 0;
+        days.forEach(d => {
+          const room = allKpiData[d]?.[roomId];
+          if (room && room.indicators) {
+            room.indicators.forEach(i => {
+              if (i.category === cat) {
+                sum += (i.score || 0);
+                cnt++;
+              }
+            });
+          }
+        });
+        return cnt ? (sum / cnt) : 0;
+      }
+
+      function getMonthlyAvg(month) {
+        const days = Object.keys(allKpiData).filter(d => d.startsWith(month));
+        if (!days.length) return 0;
+        let sum = 0,
+          cnt = 0;
+        days.forEach(d => {
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => { sum += (i.score || 0);
+                cnt++; });
+            }
+          });
+        });
+        return cnt ? (sum / cnt) : 0;
+      }
+
+      function getRoomAvg(date, roomId) {
+        const d = getDateData(date)[roomId];
+        if (!d || !d.indicators || d.indicators.length === 0) return 0;
+        const sum = d.indicators.reduce((s, i) => s + (i.score || 0), 0);
+        return (sum / d.indicators.length);
+      }
+
+      function getCategoryAvg(date, roomId, cat) {
+        const d = getDateData(date)[roomId];
+        if (!d || !d.indicators) return 0;
+        const f = d.indicators.filter(i => i.category === cat);
+        if (f.length === 0) return 0;
+        return f.reduce((s, i) => s + (i.score || 0), 0) / f.length;
+      }
+
+      // ==================== TREND ====================
+      function getTrendData(week, year) {
+        const days = getDaysInWeek(week, year);
+        if (days.length < 2) return { trend: 'flat', change: 0, previousAvg: 0, currentAvg: 0 };
+
+        const mid = Math.floor(days.length / 2);
+        const firstHalf = days.slice(0, mid);
+        const secondHalf = days.slice(mid);
+
+        let firstSum = 0,
+          firstCnt = 0,
+          secondSum = 0,
+          secondCnt = 0;
+
+        firstHalf.forEach(d => {
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => { firstSum += (i.score || 0);
+                firstCnt++; });
+            }
+          });
+        });
+
+        secondHalf.forEach(d => {
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => { secondSum += (i.score || 0);
+                secondCnt++; });
+            }
+          });
+        });
+
+        const firstAvg = firstCnt ? firstSum / firstCnt : 0;
+        const secondAvg = secondCnt ? secondSum / secondCnt : 0;
+        const change = secondAvg - firstAvg;
+        const percentChange = firstAvg ? (change / firstAvg) * 100 : 0;
+
+        let trend = 'flat';
+        if (change > 1.5) trend = 'up';
+        else if (change < -1.5) trend = 'down';
+
+        return { trend, change, percentChange, previousAvg: firstAvg, currentAvg: secondAvg };
+      }
+
+      // ==================== NAVIGATION ====================
+      function showPage(page) {
+        document.getElementById('pageDashboard').classList.add('hidden');
+        document.getElementById('pageInput').classList.add('hidden');
+        document.getElementById('pageChecklist').classList.add('hidden');
+        document.querySelectorAll('.nav-links a, #navMobile a').forEach(a => a.classList.remove('active'));
+
+        if (page === 'dashboard') {
+          document.getElementById('pageDashboard').classList.remove('hidden');
+          document.getElementById('navDashboard').classList.add('active');
+          document.getElementById('navDashboardMobile').classList.add('active');
+          renderDashboard();
+        } else if (page === 'input') {
+          document.getElementById('pageInput').classList.remove('hidden');
+          document.getElementById('navInput').classList.add('active');
+          document.getElementById('navInputMobile').classList.add('active');
+          renderInputTable();
+        } else if (page === 'checklist') {
+          document.getElementById('pageChecklist').classList.remove('hidden');
+          document.getElementById('navChecklist').classList.add('active');
+          document.getElementById('navChecklistMobile').classList.add('active');
+          renderChecklist();
+        }
+      }
+
+      document.getElementById('navDashboard').addEventListener('click', () => showPage('dashboard'));
+      document.getElementById('navInput').addEventListener('click', () => showPage('input'));
+      document.getElementById('navChecklist').addEventListener('click', () => showPage('checklist'));
+      document.getElementById('navDashboardMobile').addEventListener('click', () => showPage('dashboard'));
+      document.getElementById('navInputMobile').addEventListener('click', () => showPage('input'));
+      document.getElementById('navChecklistMobile').addEventListener('click', () => showPage('checklist'));
+
+      // ==================== POPULATE WEEKS & MONTHS ====================
+      function populateWeeksAndMonths() {
+        const weekSel = document.getElementById('dashboardWeekPicker');
+        const year = new Date().getFullYear();
+        const weeks = new Set();
+
+        Object.keys(allKpiData).forEach(d => {
+          if (d.length >= 10) {
+            const date = new Date(d + 'T00:00:00');
+            if (!isNaN(date)) {
+              const week = getWeekNumber(date);
+              weeks.add(week);
+            }
+          }
+        });
+
+        weekSel.innerHTML = '<option value="">-- Pilih Minggu --</option>';
+        const sortedWeeks = Array.from(weeks).sort((a, b) => a - b);
+        sortedWeeks.forEach(w => {
+          const opt = document.createElement('option');
+          opt.value = w;
+          const { start, end } = getWeekRange(w, year);
+          const startStr = start.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+          const endStr = end.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+          const days = getDaysInWeek(w, year);
+          opt.textContent = `Minggu ${w} (${startStr} - ${endStr}) · ${days.length} hari`;
+          weekSel.appendChild(opt);
+        });
+
+        const monthSel = document.getElementById('dashboardMonthPicker');
+        const months = new Set();
+        Object.keys(allKpiData).forEach(d => {
+          if (d.length >= 7) months.add(d.substring(0, 7));
+        });
+        monthSel.innerHTML = '<option value="">-- Pilih Bulan --</option>';
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+        Array.from(months).sort().forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m;
+          const parts = m.split('-');
+          const days = Object.keys(allKpiData).filter(d => d.startsWith(m));
+          opt.textContent = monthNames[parseInt(parts[1]) - 1] + ' ' + parts[0] + ` (${days.length} hari)`;
+          monthSel.appendChild(opt);
+        });
+      }
+
+      // ==================== DASHBOARD ====================
+      function renderDashboard() {
+        const week = document.getElementById('dashboardWeekPicker').value;
+        const month = document.getElementById('dashboardMonthPicker').value;
+
+        if (month) {
+          renderMonthlyDashboard(month);
+        } else if (week) {
+          const year = new Date().getFullYear();
+          currentWeek = parseInt(week);
+          currentYear = year;
+          renderWeeklyDashboard(currentWeek, year);
+        } else {
+          const weekSel = document.getElementById('dashboardWeekPicker');
+          if (weekSel.options.length > 1) {
+            const lastWeek = weekSel.options[weekSel.options.length - 1].value;
+            const year = new Date().getFullYear();
+            currentWeek = parseInt(lastWeek);
+            currentYear = year;
+            renderWeeklyDashboard(currentWeek, year);
+            weekSel.value = lastWeek;
+          } else {
+            const w = getWeekNumber(new Date());
+            currentWeek = w;
+            currentYear = new Date().getFullYear();
+            renderWeeklyDashboard(w, currentYear);
+          }
+        }
+        renderChecklistRecapMini();
+      }
+
+      // ==================== CHECKLIST RECAP MINI ====================
+      function renderChecklistRecapMini() {
+        const container = document.getElementById('recapMiniList');
+        const c = localStorage.getItem(STORAGE_CHECKLIST);
+        if (c) {
+          checklistData = JSON.parse(c);
+        }
+
+        const recaps = Object.values(checklistData.recap || {});
+        if (!recaps.length || recaps.every(r => !r.perangkat && !r.komponen && !r.deskripsi)) {
+          container.innerHTML = '<p style="color:var(--text-muted); font-size:0.8rem;">Belum ada data recap.</p>';
+          return;
+        }
+        let html = '';
+        recaps.forEach((item, idx) => {
+          if (!item.perangkat && !item.komponen) return;
+          const prioClass = item.prioritas === 'T' ? '' : (item.prioritas === 'S' ? 'sedang' : '');
+          const statusClass = item.status?.Proses ? 'proses' : '';
+          const statusText = item.status?.Proses ? 'Proses' : (item.status?.Selesai ? 'Selesai' : '-');
+          html += `
+            <div class="recap-mini-item">
+              <span class="r-perangkat">${item.perangkat || '-'}</span>
+              <span class="r-desc">${item.komponen || ''} ${item.deskripsi ? '— '+item.deskripsi : ''}</span>
+              <span class="r-prio ${prioClass}">${item.prioritas || '-'}</span>
+              <span class="r-status ${statusClass}">${statusText}</span>
+            </div>
+          `;
+        });
+        container.innerHTML = html || '<p style="color:var(--text-muted); font-size:0.8rem;">Belum ada data recap.</p>';
+      }
+
+      // ===== RENDER MODERN DETAIL =====
+      function renderModernDetail(week, year, roomId) {
+        const days = getDaysInWeek(week, year);
+        if (!days.length) {
+          document.getElementById('quickDetailModern').innerHTML = '<p style="color:var(--text-muted);">Tidak ada data untuk minggu ini.</p>';
+          return;
+        }
+
+        const daysData = days.map(d => allKpiData[d]?.[roomId]);
+        const validData = daysData.filter(d => d && d.indicators);
+
+        if (!validData.length) {
+          document.getElementById('quickDetailModern').innerHTML = '<p style="color:var(--text-muted);">Data tidak tersedia.</p>';
+          return;
+        }
+
+        const agg = {};
+        validData.forEach(d => {
+          d.indicators.forEach(i => {
+            if (!agg[i.category]) agg[i.category] = {};
+            if (!agg[i.category][i.component]) agg[i.category][i.component] = [];
+            agg[i.category][i.component].push(i.score || 0);
+          });
+        });
+
+        let html = '<div class="detail-modern">';
+        let total = 0,
+          count = 0;
+
+        Object.entries(agg).forEach(([cat, comps]) => {
+          let catTotal = 0,
+            catCount = 0;
+          let compHtml = '';
+          Object.entries(comps).forEach(([comp, scores]) => {
+            const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+            const color = avg >= 80 ? '#059669' : (avg >= 60 ? '#f59e0b' : '#dc2626');
+            compHtml += `
+              <div class="d-comp">
+                <span class="d-name">${comp}</span>
+                <span class="d-score" style="color:${color};">${avg.toFixed(1)}</span>
+              </div>
+            `;
+            catTotal += avg;
+            catCount++;
+            total += avg;
+            count++;
+          });
+          const catAvg = catCount > 0 ? (catTotal / catCount) : 0;
+          const catColor = catAvg >= 80 ? '#059669' : (catAvg >= 60 ? '#f59e0b' : '#dc2626');
+          const iconMap = {
+            'IT': 'fa-laptop',
+            'Audio': 'fa-music',
+            'Furnitur': 'fa-couch',
+            'Kebersihan': 'fa-broom',
+            'Interior': 'fa-paint-brush'
+          };
+          html += `
+            <div class="detail-card">
+              <div class="d-cat"><i class="fas ${iconMap[cat] || 'fa-circle'}"></i> ${cat}</div>
+              ${compHtml}
+              <div class="d-avg" style="color:${catColor};">Rata-rata: ${catAvg.toFixed(1)}</div>
+            </div>
+          `;
+        });
+
+        const overallAvg = count > 0 ? (total / count) : 0;
+        const avgColor = overallAvg >= 80 ? '#059669' : (overallAvg >= 60 ? '#f59e0b' : '#dc2626');
+        html += `
+          <div class="detail-card" style="grid-column:1/-1; background:var(--bg-card); border:2px solid ${avgColor};">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700;">Overall Rata-rata Minggu</span>
+              <span style="font-size:1.5rem; font-weight:700; color:${avgColor};">${overallAvg.toFixed(1)}</span>
+            </div>
+            <div style="font-size:0.65rem; color:var(--text-muted); margin-top:4px;">
+              📅 ${days.length} hari: ${days.map(d => d.split('-').slice(1,3).join('/')).join(', ')}
+            </div>
+          </div>
+        `;
+        html += '</div>';
+
+        document.getElementById('quickDetailModern').innerHTML = html;
+
+        if (charts.radar) {
+          const catLabels = Object.keys(KPI_CATEGORIES);
+          const catData = catLabels.map(cat => getWeekRoomCategoryAvg(week, year, roomId));
+          const roomName = ROOMS.find(r => r.id === roomId)?.name || 'Room ' + roomId;
+          charts.radar.data.datasets[0].label = roomName + ' (Minggu)';
+          charts.radar.data.datasets[0].data = catData;
+          charts.radar.update();
+        }
+      }
+
+      function renderWeeklyDashboard(week, year) {
+        const { start, end } = getWeekRange(week, year);
+        const startStr = start.toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+        const endStr = end.toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
+        document.getElementById('weekRangeDisplay').textContent = `📅 ${startStr} - ${endStr}`;
+
+        const cats = Object.keys(KPI_CATEGORIES);
+        const daysInWeek = getDaysInWeek(week, year);
+
+        let html = '';
+        const iconMap = {
+          'IT': 'fa-laptop',
+          'Audio': 'fa-music',
+          'Furnitur': 'fa-couch',
+          'Kebersihan': 'fa-broom',
+          'Interior': 'fa-paint-brush'
+        };
+
+        cats.forEach(cat => {
+          const avg = getWeekCategoryAvg(week, year, cat);
+          const color = avg >= 80 ? '#059669' : (avg >= 60 ? '#f59e0b' : '#dc2626');
+          const bgColor = avg >= 80 ? '#d1fae5' : (avg >= 60 ? '#fef3c7' : '#fecaca');
+          html += `<div class="badge-stat" style="background:${bgColor};border-color:${color};">
+            <div class="stat-icon"><i class="fas ${iconMap[cat] || 'fa-circle'}"></i></div>
+            <div class="label">${cat}</div>
+            <div class="value" style="color:${color};">${avg.toFixed(1)}</div>
+          </div>`;
+        });
+
+        const overall = getWeekAvg(week, year);
+        html += `<div class="badge-stat" style="background:#dbeafe;border-color:#2563eb;">
+          <div class="stat-icon"><i class="fas fa-star"></i></div>
+          <div class="label">Overall</div>
+          <div class="value" style="color:#2563eb;">${overall.toFixed(1)}</div>
+        </div>`;
+
+        html += `<div class="badge-stat" style="background:#f1f5f9;border-color:#94a3b8;">
+          <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+          <div class="label">Hari Inspeksi</div>
+          <div class="value" style="color:#475569;">${daysInWeek.length}</div>
+        </div>`;
+
+        document.getElementById('summaryCardsContainer').innerHTML = html;
+
+        const trendData = getTrendData(week, year);
+        let trendHtml = '';
+        if (trendData.trend === 'up') {
+          trendHtml =
+            `<span class="trend-indicator trend-up"><i class="fas fa-arrow-up"></i> +${trendData.change.toFixed(1)} (${trendData.percentChange.toFixed(1)}%) — Meningkat</span>`;
+        } else if (trendData.trend === 'down') {
+          trendHtml =
+            `<span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> ${trendData.change.toFixed(1)} (${trendData.percentChange.toFixed(1)}%) — Menurun</span>`;
+        } else {
+          trendHtml =
+            `<span class="trend-indicator trend-flat"><i class="fas fa-minus"></i> ${trendData.change.toFixed(1)} (${trendData.percentChange.toFixed(1)}%) — Stabil</span>`;
+        }
+        trendHtml +=
+          ` <span style="font-size:0.7rem; color:var(--text-muted);">(awal ${trendData.previousAvg.toFixed(1)} → akhir ${trendData.currentAvg.toFixed(1)})</span>`;
+        document.getElementById('trendText').innerHTML = trendHtml;
+
+        Object.values(charts).forEach(chart => { if (chart) chart.destroy(); });
+        charts = {};
+
+        const ctx1 = document.getElementById('roomChart').getContext('2d');
+        const labels = ROOMS.map(r => r.name);
+        const data = ROOMS.map(r => parseFloat(getWeekRoomAvg(week, year, r.id).toFixed(1)));
+
+        charts.bar = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Skor Rata-rata Minggu',
+              data: data,
+              backgroundColor: data.map(v =>
+                v >= 80 ? 'rgba(5,150,105,0.8)' :
+                v >= 60 ? 'rgba(245,158,11,0.8)' :
+                'rgba(220,38,38,0.8)'
+              ),
+              borderColor: data.map(v =>
+                v >= 80 ? '#059669' :
+                v >= 60 ? '#f59e0b' :
+                '#dc2626'
+              ),
+              borderWidth: 2,
+              borderRadius: 6,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return 'Skor: ' + context.parsed.y.toFixed(1);
+                  }
+                }
+              }
+            },
+            scales: {
+              y: { min: 0, max: 100, ticks: { stepSize: 20 } },
+              x: { grid: { display: false } }
+            },
+            onClick: function(e, elements) {
+              if (elements.length > 0) {
+                const idx = elements[0].index;
+                const roomId = ROOMS[idx].id;
+                document.getElementById('quickRoomSelect').value = roomId;
+                renderModernDetail(week, year, roomId);
+                document.getElementById('printableDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          }
+        });
+
+        const ctx2 = document.getElementById('radarChart').getContext('2d');
+        const catLabels = Object.keys(KPI_CATEGORIES);
+        const firstRoom = ROOMS[0];
+        const catData = catLabels.map(cat => getWeekRoomCategoryAvg(week, year, firstRoom.id, cat));
+
+        charts.radar = new Chart(ctx2, {
+          type: 'radar',
+          data: {
+            labels: catLabels,
+            datasets: [{
+              label: firstRoom.name + ' (Minggu)',
+              data: catData,
+              backgroundColor: 'rgba(37,99,235,0.15)',
+              borderColor: '#2563eb',
+              borderWidth: 3,
+              pointBackgroundColor: '#2563eb',
+              pointBorderColor: 'white',
+              pointBorderWidth: 2,
+              pointRadius: 5,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: true, position: 'top' }
+            },
+            scales: {
+              r: {
+                min: 0,
+                max: 100,
+                ticks: { stepSize: 20 }
+              }
+            }
+          }
+        });
+
+        const ctx3 = document.getElementById('doughnutChart').getContext('2d');
+        const categoryAvgs = catLabels.map(cat => getWeekCategoryAvg(week, year, cat));
+
+        charts.doughnut = new Chart(ctx3, {
+          type: 'doughnut',
+          data: {
+            labels: catLabels,
+            datasets: [{
+              data: categoryAvgs,
+              backgroundColor: [
+                'rgba(37,99,235,0.8)',
+                'rgba(124,58,237,0.8)',
+                'rgba(245,158,11,0.8)',
+                'rgba(5,150,105,0.8)',
+                'rgba(236,72,153,0.8)'
+              ],
+              borderColor: '#ffffff',
+              borderWidth: 3,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                    const percentage = ((context.parsed / total) * 100).toFixed(1);
+                    return context.label + ': ' + context.parsed.toFixed(1) + ' (' + percentage + '%)';
+                  }
+                }
+              }
+            },
+            cutout: '65%'
+          }
+        });
+
+        const ctx4 = document.getElementById('trendChart').getContext('2d');
+        const roomNames = ROOMS.map(r => r.name);
+        const colors = ['#2563eb', '#7c3aed', '#f59e0b', '#059669', '#ec4899'];
+        const datasets = catLabels.map((cat, idx) => ({
+          label: cat,
+          data: ROOMS.map(r => parseFloat(getWeekRoomCategoryAvg(week, year, r.id, cat).toFixed(1))),
+          borderColor: colors[idx % colors.length],
+          backgroundColor: colors[idx % colors.length] + '20',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.3,
+          pointRadius: 3,
+        }));
+
+        charts.trend = new Chart(ctx4, {
+          type: 'line',
+          data: {
+            labels: roomNames,
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { padding: 10, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return context.dataset.label + ': ' + context.parsed.y.toFixed(1);
+                  }
+                }
+              }
+            },
+            scales: {
+              y: { min: 0, max: 100, ticks: { stepSize: 20 } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        const sel = document.getElementById('quickRoomSelect');
+        sel.innerHTML = ROOMS.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+        sel.onchange = () => renderModernDetail(week, year, parseInt(sel.value));
+        renderModernDetail(week, year, 1);
+      }
+
+      function renderMonthlyDashboard(month) {
+        const avg = getMonthlyAvg(month);
+        const daysInMonth = Object.keys(allKpiData).filter(d => d.startsWith(month)).length;
+
+        document.getElementById('weekRangeDisplay').textContent = `📅 Bulan ${month}`;
+        document.getElementById('summaryCardsContainer').innerHTML = `
+          <div class="badge-stat" style="background:#dbeafe;border-color:#2563eb;grid-column:span 2;">
+            <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="label">Rata-rata Bulan ${month}</div>
+            <div class="value" style="color:#2563eb;">${avg.toFixed(1)}</div>
+          </div>
+          <div class="badge-stat" style="background:#d1fae5;border-color:#059669;">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="label">Total Hari</div>
+            <div class="value" style="color:#059669;">${daysInMonth}</div>
+          </div>
+        `;
+
+        const weeks = [];
+        Object.keys(allKpiData).filter(d => d.startsWith(month)).sort().forEach(d => {
+          const w = getWeekNumber(new Date(d + 'T00:00:00'));
+          if (!weeks.includes(w)) weeks.push(w);
+        });
+        if (weeks.length >= 2) {
+          const firstWeek = weeks[0];
+          const lastWeek = weeks[weeks.length - 1];
+          const firstAvg = getWeekAvg(firstWeek, new Date().getFullYear());
+          const lastAvg = getWeekAvg(lastWeek, new Date().getFullYear());
+          const change = lastAvg - firstAvg;
+          const percentChange = firstAvg ? (change / firstAvg) * 100 : 0;
+          let trendHtml = '';
+          if (change > 1.5) {
+            trendHtml =
+              `<span class="trend-indicator trend-up"><i class="fas fa-arrow-up"></i> +${change.toFixed(1)} (${percentChange.toFixed(1)}%) — Meningkat</span>`;
+          } else if (change < -1.5) {
+            trendHtml =
+              `<span class="trend-indicator trend-down"><i class="fas fa-arrow-down"></i> ${change.toFixed(1)} (${percentChange.toFixed(1)}%) — Menurun</span>`;
+          } else {
+            trendHtml =
+              `<span class="trend-indicator trend-flat"><i class="fas fa-minus"></i> ${change.toFixed(1)} (${percentChange.toFixed(1)}%) — Stabil</span>`;
+          }
+          trendHtml +=
+            ` <span style="font-size:0.7rem; color:var(--text-muted);">(minggu ${firstWeek} → ${lastWeek})</span>`;
+          document.getElementById('trendText').innerHTML = trendHtml;
+        } else {
+          document.getElementById('trendText').innerHTML =
+            `<span style="color:var(--text-muted);">Data bulan ini belum cukup untuk analisis tren.</span>`;
+        }
+
+        Object.values(charts).forEach(chart => { if (chart) chart.destroy(); });
+        charts = {};
+
+        const ctx = document.getElementById('roomChart').getContext('2d');
+        const days = Object.keys(allKpiData).filter(d => d.startsWith(month)).sort();
+        const dailyData = days.map(d => {
+          let sum = 0,
+            cnt = 0;
+          ROOMS.forEach(r => {
+            const room = allKpiData[d]?.[r.id];
+            if (room && room.indicators) {
+              room.indicators.forEach(i => { sum += (i.score || 0);
+                cnt++; });
+            }
+          });
+          return cnt ? (sum / cnt) : 0;
+        });
+
+        charts.bar = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: days.map(d => {
+              const parts = d.split('-');
+              return parts[2] + '/' + parts[1];
+            }),
+            datasets: [{
+              label: 'Rata-rata Harian',
+              data: dailyData.map(v => parseFloat(v.toFixed(1))),
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37,99,235,0.1)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 4,
+              pointBackgroundColor: '#2563eb',
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: true },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return 'Rata-rata: ' + context.parsed.y.toFixed(1);
+                  }
+                }
+              }
+            },
+            scales: {
+              y: { min: 0, max: 100, ticks: { stepSize: 20 } }
+            }
+          }
+        });
+
+        const ctx2 = document.getElementById('radarChart').getContext('2d');
+        const catLabels = Object.keys(KPI_CATEGORIES);
+        const catAvgs = catLabels.map(cat => {
+          let sum = 0,
+            cnt = 0;
+          days.forEach(d => {
+            ROOMS.forEach(r => {
+              const val = getCategoryAvg(d, r.id, cat);
+              if (val > 0) { sum += val;
+                cnt++; }
+            });
+          });
+          return cnt > 0 ? (sum / cnt) : 0;
+        });
+
+        charts.radar = new Chart(ctx2, {
+          type: 'radar',
+          data: {
+            labels: catLabels,
+            datasets: [{
+              label: 'Rata-rata Bulanan',
+              data: catAvgs,
+              backgroundColor: 'rgba(37,99,235,0.15)',
+              borderColor: '#2563eb',
+              borderWidth: 3,
+              pointBackgroundColor: '#2563eb',
+              pointBorderColor: 'white',
+              pointBorderWidth: 2,
+              pointRadius: 5,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: true, position: 'top' }
+            },
+            scales: {
+              r: { min: 0, max: 100, ticks: { stepSize: 20 } }
+            }
+          }
+        });
+
+        const ctx3 = document.getElementById('doughnutChart').getContext('2d');
+        charts.doughnut = new Chart(ctx3, {
+          type: 'doughnut',
+          data: {
+            labels: catLabels,
+            datasets: [{
+              data: catAvgs,
+              backgroundColor: [
+                'rgba(37,99,235,0.8)',
+                'rgba(124,58,237,0.8)',
+                'rgba(245,158,11,0.8)',
+                'rgba(5,150,105,0.8)',
+                'rgba(236,72,153,0.8)'
+              ],
+              borderColor: '#ffffff',
+              borderWidth: 3,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true } }
+            },
+            cutout: '65%'
+          }
+        });
+
+        const ctx4 = document.getElementById('trendChart').getContext('2d');
+        const colors = ['#2563eb', '#7c3aed', '#f59e0b', '#059669', '#ec4899'];
+        const trendDatasets = catLabels.map((cat, idx) => {
+          return {
+            label: cat,
+            data: days.map(d => {
+              let sum = 0,
+                cnt = 0;
+              ROOMS.forEach(r => {
+                const val = getCategoryAvg(d, r.id, cat);
+                if (val > 0) { sum += val;
+                  cnt++; }
+              });
+              return cnt > 0 ? parseFloat((sum / cnt).toFixed(1)) : 0;
+            }),
+            borderColor: colors[idx % colors.length],
+            backgroundColor: colors[idx % colors.length] + '20',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3,
+            pointRadius: 3,
+          };
+        });
+
+        charts.trend = new Chart(ctx4, {
+          type: 'line',
+          data: {
+            labels: days.map(d => {
+              const parts = d.split('-');
+              return parts[2] + '/' + parts[1];
+            }),
+            datasets: trendDatasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { padding: 10, usePointStyle: true } }
+            },
+            scales: {
+              y: { min: 0, max: 100, ticks: { stepSize: 20 } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        document.getElementById('quickDetailModern').innerHTML =
+          '<p style="color:var(--text-muted);text-align:center;padding:20px;">📊 Pilih minggu untuk melihat detail room.</p>';
+        document.getElementById('quickRoomSelect').innerHTML =
+          '<option value="">-- Pilih Room --</option>' +
+          ROOMS.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+        document.getElementById('quickRoomSelect').onchange = function() {
+          if (this.value) {
+            const weekSel = document.getElementById('dashboardWeekPicker');
+            if (weekSel.value) {
+              const year = new Date().getFullYear();
+              renderModernDetail(parseInt(weekSel.value), year, parseInt(this.value));
+            }
+          }
+        };
+      }
+
+      document.getElementById('loadDateBtn').addEventListener('click', renderDashboard);
+      document.getElementById('printDashboardBtn').addEventListener('click', () => window.print());
+      document.getElementById('staticMonthBtn').addEventListener('click', function() {
+        if (isSlideActive) toggleSlide();
+        const monthSel = document.getElementById('dashboardMonthPicker');
+        if (monthSel.value) {
+          document.getElementById('dashboardWeekPicker').value = '';
+          renderDashboard();
+          document.querySelectorAll('.card').forEach((card, i) => {
+            card.style.animation = 'none';
+            setTimeout(() => {
+              card.style.animation = 'slideFadeIn 0.5s ease forwards';
+            }, i * 30);
+          });
+          document.getElementById('slideStatus').textContent = '📅 Statik (Bulan)';
+        } else {
+          showToast('Pilih bulan terlebih dahulu!', 'info');
+        }
+      });
+
+      // ==================== INPUT TABLE ====================
+      function renderInputTable() {
+        const date = document.getElementById('inputDatePicker').value || new Date().toISOString().split('T')[0];
+        document.getElementById('inputDatePicker').value = date;
+
+        const tbody = document.getElementById('kpi-input-body');
+        tbody.innerHTML = '';
+
+        const dateData = getDateData(date);
+
+        ROOMS.forEach((room, idx) => {
+          const data = dateData[room.id];
+          if (!data) return;
+
+          const row = document.createElement('tr');
+          let rowHtml = `<td style="font-weight:600;">${room.id}</td>`;
+          rowHtml += `<td class="nama-room" style="font-weight:500;text-align:left;padding-left:8px;">${room.name}</td>`;
+
+          KPI_COMPONENTS.forEach(comp => {
+            const indicator = data.indicators.find(i => i.component === comp);
+            const score = indicator ? indicator.score : DEFAULT_SCORE;
+            const colorClass = score >= 80 ? 'good' : (score >= 60 ? 'medium' : 'bad');
+            rowHtml += `<td>
+              <input type="number" class="kpi-score-input ${colorClass}" 
+                     value="${score}" min="0" max="100" 
+                     data-room="${room.id}" data-component="${comp}"
+                     onchange="updateKpiScore(this)">
+            </td>`;
+          });
+
+          const avg = getRoomAvg(date, room.id);
+          const avgColor = avg >= 80 ? '#059669' : (avg >= 60 ? '#f59e0b' : '#dc2626');
+          rowHtml += `<td style="font-weight:700;font-size:1rem;color:${avgColor};background:var(--bg-table-alt);">${avg.toFixed(1)}</td>`;
+
+          row.innerHTML = rowHtml;
+          tbody.appendChild(row);
+        });
+      }
+
+      window.updateKpiScore = function(input) {
+        const roomId = parseInt(input.dataset.room);
+        const component = input.dataset.component;
+        const value = parseInt(input.value) || 0;
+
+        const clampedValue = Math.min(100, Math.max(0, value));
+        if (value !== clampedValue) input.value = clampedValue;
+
+        input.className = 'kpi-score-input';
+        if (clampedValue >= 80) input.classList.add('good');
+        else if (clampedValue >= 60) input.classList.add('medium');
+        else input.classList.add('bad');
+
+        const date = document.getElementById('inputDatePicker').value;
+        const dateData = getDateData(date);
+        const room = dateData[roomId];
+        if (room) {
+          const ind = room.indicators.find(i => i.component === component);
+          if (ind) {
+            ind.score = clampedValue;
+          }
+          saveKpi();
+        }
+
+        const row = input.closest('tr');
+        const avgCell = row.querySelector('td:last-child');
+        if (avgCell) {
+          const newAvg = getRoomAvg(date, roomId);
+          const avgColor = newAvg >= 80 ? '#059669' : (newAvg >= 60 ? '#f59e0b' : '#dc2626');
+          avgCell.textContent = newAvg.toFixed(1);
+          avgCell.style.color = avgColor;
+        }
+      };
+
+      function collectKpiFromTable() {
+        const date = document.getElementById('inputDatePicker').value;
+        const dateData = getDateData(date);
+
+        document.querySelectorAll('#kpi-input-body tr').forEach(row => {
+          const firstCell = row.querySelector('td:first-child');
+          if (!firstCell) return;
+          const roomId = parseInt(firstCell.textContent || '0');
+          if (!roomId) return;
+
+          const inputs = row.querySelectorAll('.kpi-score-input');
+          inputs.forEach(input => {
+            const comp = input.dataset.component;
+            const val = parseInt(input.value) || 0;
+            const room = dateData[roomId];
+            if (room) {
+              const ind = room.indicators.find(i => i.component === comp);
+              if (ind) {
+                ind.score = Math.min(100, Math.max(0, val));
+              }
+            }
+          });
+        });
+
+        const saved = saveKpi();
+        return saved;
+      }
+
+      document.getElementById('loadInputDataBtn').addEventListener('click', renderInputTable);
+
+      document.getElementById('saveInputDataBtn').addEventListener('click', function() {
+        const saved = collectKpiFromTable();
+        if (saved) {
+          showToast('✅ Data KPI tersimpan!', 'success');
+          renderDashboard();
+          populateWeeksAndMonths();
+        } else {
+          showToast('❌ Gagal menyimpan data!', 'error');
+        }
+      });
+
+      document.getElementById('saveInputDataBtn2').addEventListener('click', function() {
+        const saved = collectKpiFromTable();
+        if (saved) {
+          showToast('✅ Data KPI tersimpan!', 'success');
+          renderDashboard();
+          populateWeeksAndMonths();
+        } else {
+          showToast('❌ Gagal menyimpan data!', 'error');
+        }
+      });
+
+      // ==================== CHECKLIST ====================
+      function renderChecklist() {
+        const c = localStorage.getItem(STORAGE_CHECKLIST);
+        if (c) {
+          checklistData = JSON.parse(c);
+        }
+
+        document.getElementById('checklistLokasi').value = checklistData.lokasi || 'Karaoke BSC Blondo';
+        document.getElementById('checklistStartDate').value = checklistData.startDate || '';
+        document.getElementById('checklistEndDate').value = checklistData.endDate || '';
+        document.getElementById('checklistPemeriksa').value = checklistData.pemeriksa || '';
+        document.getElementById('checklistNotes').innerText = checklistData.notes || '......................................................';
+
+        renderKomputer();
+        renderKasir();
+        renderServer();
+        renderJaringan();
+        renderRecap();
+      }
+
+      function renderKomputer() {
+        const tbody = document.getElementById('komputer-room-body');
+        tbody.innerHTML = '';
+        CHECKLIST_ROOMS.forEach((room, i) => {
+          const id = i + 1;
+          const d = checklistData.komputerRoom?.[id] || {};
+          const tr = document.createElement('tr');
+          if (room.isCustom) tr.className = 'room-custom';
+          tr.innerHTML = `
+            <td>${id}</td>
+            <td class="nama-room" contenteditable="true" style="min-width:70px;">${d.nama || room.name}</td>
+            <td>${makeCB(d.ram)}</td>
+            <td>${makeCB(d.storage)}</td>
+            <td>${makeCB(d.motherboard)}</td>
+            <td>${makeCB(d.psu)}</td>
+            <td>${makeCB(d.mouse)}</td>
+            <td>${makeCB(d.keyboard)}</td>
+            <td>${makeCB(d.monitor)}</td>
+            <td>${makeCB(d.tv)}</td>
+            <td>${makeCB(d.hdmi)}</td>
+            <td class="nama-kerusakan" contenteditable="true" style="min-width:80px;">${d.kerusakan || ''}</td>
+            <td class="tindakan" contenteditable="true" style="min-width:80px;">${d.tindakan || ''}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderKasir() {
+        const tbody = document.getElementById('kasir-table-body');
+        tbody.innerHTML = '';
+        ['Kasir Utama', 'Kasir 2', 'Kasir 3'].forEach((nama, i) => {
+          const id = i + 1;
+          const d = checklistData.kasir?.[id] || {};
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${id}</td>
+            <td class="nama-room" contenteditable="true" style="min-width:70px;">${d.nama || nama}</td>
+            <td>${makeCB(d.ram)}</td>
+            <td>${makeCB(d.storage)}</td>
+            <td>${makeCB(d.motherboard)}</td>
+            <td>${makeCB(d.psu)}</td>
+            <td>${makeCB(d.mouse)}</td>
+            <td>${makeCB(d.keyboard)}</td>
+            <td>${makeCB(d.monitor)}</td>
+            <td class="nama-kerusakan" contenteditable="true" style="min-width:80px;">${d.kerusakan || ''}</td>
+            <td class="tindakan" contenteditable="true" style="min-width:80px;">${d.tindakan || ''}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderServer() {
+        const tbody = document.getElementById('server-table-body');
+        tbody.innerHTML = '';
+        const d = checklistData.server?.[1] || {};
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>1</td>
+          <td class="nama-room" contenteditable="true" style="min-width:70px;">${d.nama || 'Server Utama'}</td>
+          <td>${makeCB(d.ram)}</td>
+          <td>${makeCB(d.storage)}</td>
+          <td>${makeCB(d.motherboard)}</td>
+          <td>${makeCB(d.psu)}</td>
+          <td>${makeCB(d.mouse)}</td>
+          <td>${makeCB(d.keyboard)}</td>
+          <td>${makeCB(d.monitor)}</td>
+          <td class="nama-kerusakan" contenteditable="true" style="min-width:80px;">${d.kerusakan || ''}</td>
+          <td class="tindakan" contenteditable="true" style="min-width:80px;">${d.tindakan || ''}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      function renderJaringan() {
+        const tbody = document.getElementById('jaringan-table-body');
+        tbody.innerHTML = '';
+        const items = [
+          'Router MikroTik',
+          'Hub / Switch',
+          'CCTV 16 Ch (1)',
+          'CCTV 16 Ch (2)',
+          'CCTV 16 Ch (3)',
+          'Jaringan Ke Komputer Room'
+        ];
+        items.forEach((nama, i) => {
+          const id = i + 1;
+          const d = checklistData.jaringan?.[id] || {};
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${id}</td>
+            <td contenteditable="true" style="min-width:70px;">${d.perangkat || nama}</td>
+            <td contenteditable="true" style="min-width:70px;">${d.item || '...'}</td>
+            <td>${makeCB(d.kondisi)}</td>
+            <td class="nama-kerusakan" contenteditable="true" style="min-width:80px;">${d.kerusakan || ''}</td>
+            <td class="tindakan" contenteditable="true" style="min-width:80px;">${d.tindakan || ''}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderRecap() {
+        const tbody = document.getElementById('recap-table-body');
+        tbody.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+          const d = checklistData.recap?.[i] || {};
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${i}</td>
+            <td contenteditable="true" style="background:var(--bg-input);min-width:70px;">${d.perangkat || ''}</td>
+            <td contenteditable="true" style="background:var(--bg-input);min-width:70px;">${d.komponen || ''}</td>
+            <td contenteditable="true" style="background:var(--bg-input);min-width:100px;">${d.deskripsi || ''}</td>
+            <td class="prioritas" contenteditable="true" style="min-width:50px;">${d.prioritas || ''}</td>
+            <td contenteditable="true" style="background:var(--bg-input);min-width:80px;">${d.tindakan || ''}</td>
+            <td>${makeStatusCB(d.status)}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      function makeCB(data) {
+        const Bchecked = (data && data.B) ? 'checked' : '';
+        const Rchecked = (data && data.R) ? 'checked' : '';
+        return `<span class="check-group">
+          <label><input type="checkbox" ${Bchecked}> B</label>
+          <label><input type="checkbox" ${Rchecked}> R</label>
+        </span>`;
+      }
+
+      function makeStatusCB(data) {
+        const selesaiChecked = (data && data.Selesai) ? 'checked' : '';
+        const prosesChecked = (data && data.Proses) ? 'checked' : '';
+        return `<span class="check-group">
+          <label><input type="checkbox" ${selesaiChecked}> Selesai</label>
+          <label><input type="checkbox" ${prosesChecked}> Proses</label>
+        </span>`;
+      }
+
+      window.massCheckColumn = function(section, val) {
+        const map = { komputer: 'komputer-room-body', kasir: 'kasir-table-body', server: 'server-table-body',
+          jaringan: 'jaringan-table-body' };
+        const tbody = document.getElementById(map[section]);
+        if (!tbody) return;
+        tbody.querySelectorAll('tr').forEach(row => {
+          row.querySelectorAll('td').forEach(cell => {
+            cell.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+              const l = cb.closest('label');
+              if (l) {
+                const t = l.innerText.trim();
+                if (val === 'B') cb.checked = (t === 'B');
+                else if (val === 'R') cb.checked = (t === 'R');
+                else cb.checked = false;
+              }
+            });
+          });
+        });
+      };
+
+      // ==================== COLLECT CHECKLIST FROM UI ====================
+      function collectChecklistFromUI() {
+        collectTableData('komputer-room-body', 'komputerRoom');
+        collectTableData('kasir-table-body', 'kasir');
+        collectTableData('server-table-body', 'server');
+        collectJaringanData();
+        collectRecapData();
+
+        checklistData.lokasi = document.getElementById('checklistLokasi')?.value || '';
+        checklistData.startDate = document.getElementById('checklistStartDate')?.value || '';
+        checklistData.endDate = document.getElementById('checklistEndDate')?.value || '';
+        checklistData.pemeriksa = document.getElementById('checklistPemeriksa')?.value || '';
+        checklistData.notes = document.getElementById('checklistNotes')?.innerText || '';
+      }
+
+      function collectTableData(tableId, section) {
+        const tbody = document.getElementById(tableId);
+        if (!tbody) return;
+
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((row, index) => {
+          const id = index + 1;
+          const cells = row.querySelectorAll('td');
+          if (cells.length < 2) return;
+
+          const data = {};
+
+          const nameCell = cells[1];
+          if (nameCell) data.nama = nameCell.innerText.trim();
+
+          const componentNames = ['ram', 'storage', 'motherboard', 'psu', 'mouse', 'keyboard', 'monitor', 'tv', 'hdmi'];
+          let compIndex = 0;
+          cells.forEach((cell) => {
+            const checkboxes = cell.querySelectorAll('input[type="checkbox"]');
+            if (checkboxes.length > 0) {
+              const labels = cell.querySelectorAll('label');
+              const obj = {};
+              checkboxes.forEach((cb, cbIdx) => {
+                const labelText = labels[cbIdx]?.innerText.trim() || (cbIdx === 0 ? 'B' : 'R');
+                if (cb.checked) {
+                  obj[labelText] = true;
+                }
+              });
+              const compName = componentNames[compIndex] || 'item' + compIndex;
+              data[compName] = obj;
+              compIndex++;
+            }
+            if (cell.classList.contains('nama-kerusakan')) {
+              data.kerusakan = cell.innerText.trim();
+            }
+            if (cell.classList.contains('tindakan')) {
+              data.tindakan = cell.innerText.trim();
+            }
+          });
+
+          checklistData[section] = checklistData[section] || {};
+          checklistData[section][id] = data;
+        });
+      }
+
+      function collectJaringanData() {
+        const tbody = document.getElementById('jaringan-table-body');
+        if (!tbody) return;
+
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((row, index) => {
+          const id = index + 1;
+          const cells = row.querySelectorAll('td');
+          if (cells.length < 2) return;
+
+          const data = {};
+
+          const perangkatCell = cells[1];
+          if (perangkatCell) data.perangkat = perangkatCell.innerText.trim();
+
+          const itemCell = cells[2];
+          if (itemCell) data.item = itemCell.innerText.trim();
+
+          const kondisiCell = cells[3];
+          if (kondisiCell) {
+            const checkboxes = kondisiCell.querySelectorAll('input[type="checkbox"]');
+            const labels = kondisiCell.querySelectorAll('label');
+            const obj = {};
+            checkboxes.forEach((cb, cbIdx) => {
+              const labelText = labels[cbIdx]?.innerText.trim() || (cbIdx === 0 ? 'B' : 'R');
+              if (cb.checked) {
+                obj[labelText] = true;
+              }
+            });
+            data.kondisi = obj;
+          }
+
+          const rusakCell = cells[4];
+          if (rusakCell) data.kerusakan = rusakCell.innerText.trim();
+
+          const tindakanCell = cells[5];
+          if (tindakanCell) data.tindakan = tindakanCell.innerText.trim();
+
+          checklistData.jaringan = checklistData.jaringan || {};
+          checklistData.jaringan[id] = data;
+        });
+      }
+
+      function collectRecapData() {
+        const tbody = document.getElementById('recap-table-body');
+        if (!tbody) return;
+
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((row, index) => {
+          const id = index + 1;
+          const cells = row.querySelectorAll('td');
+          if (cells.length < 4) return;
+
+          const data = {};
+
+          const perangkatCell = cells[1];
+          if (perangkatCell) data.perangkat = perangkatCell.innerText.trim();
+
+          const komponenCell = cells[2];
+          if (komponenCell) data.komponen = komponenCell.innerText.trim();
+
+          const deskripsiCell = cells[3];
+          if (deskripsiCell) data.deskripsi = deskripsiCell.innerText.trim();
+
+          const prioritasCell = cells[4];
+          if (prioritasCell) data.prioritas = prioritasCell.innerText.trim();
+
+          const tindakanCell = cells[5];
+          if (tindakanCell) data.tindakan = tindakanCell.innerText.trim();
+
+          const statusCell = cells[6];
+          if (statusCell) {
+            const checkboxes = statusCell.querySelectorAll('input[type="checkbox"]');
+            const labels = statusCell.querySelectorAll('label');
+            const obj = {};
+            checkboxes.forEach((cb, cbIdx) => {
+              const labelText = labels[cbIdx]?.innerText.trim() || (cbIdx === 0 ? 'Selesai' : 'Proses');
+              if (cb.checked) {
+                obj[labelText] = true;
+              }
+            });
+            data.status = obj;
+          }
+
+          checklistData.recap = checklistData.recap || {};
+          checklistData.recap[id] = data;
+        });
+      }
+
+      // ==================== SAVE CHECKLIST ====================
+      document.getElementById('saveChecklistBtn').addEventListener('click', function() {
+        try {
+          collectChecklistFromUI();
+          localStorage.setItem(STORAGE_CHECKLIST, JSON.stringify(checklistData));
+          showToast('✅ Checklist tersimpan!', 'success');
+          renderChecklistRecapMini();
+          renderChecklist();
+        } catch (e) {
+          console.error(e);
+          showToast('❌ Gagal simpan checklist: ' + e.message, 'error');
+        }
+      });
+
+      document.getElementById('printChecklistBtn').addEventListener('click', () => window.print());
+
+      // ==================== EXPORT ALL TO EXCEL ====================
+      window.exportAllToExcel = function() {
+        try {
+          if (!document.getElementById('pageInput').classList.contains('hidden')) collectKpiFromTable();
+          if (!document.getElementById('pageChecklist').classList.contains('hidden')) collectChecklistFromUI();
+
+          const wb = XLSX.utils.book_new();
+
+          // ===== SHEET 1: KPI DATA =====
+          const kpiRows = [];
+          kpiRows.push(['Tanggal', 'Room', 'Komputer', 'Mouse', 'Keyboard', 'Monitor', 'Smart TV', 'Software Dzone Karaoke',
+            'Power Audio', 'Mic', 'Audio Processor/Amplifier', 'Speaker', 'Woofer', 'Sofa', 'Meja', 'Kamar Mandi',
+            'Kebersihan Umum', 'Interior Ruangan', 'Rata-rata'
+          ]);
+
+          Object.keys(allKpiData).sort().forEach(date => {
+            ROOMS.forEach(room => {
+              const data = allKpiData[date]?.[room.id];
+              if (!data || !data.indicators) return;
+              const row = [date, room.name];
+              KPI_COMPONENTS.forEach(comp => {
+                const ind = data.indicators.find(i => i.component === comp);
+                row.push(ind ? ind.score : 0);
+              });
+              const avg = getRoomAvg(date, room.id);
+              row.push(Math.round(avg * 10) / 10);
+              kpiRows.push(row);
+            });
+          });
+
+          const kpiWs = XLSX.utils.aoa_to_sheet(kpiRows);
+          XLSX.utils.book_append_sheet(wb, kpiWs, 'KPI Data');
+
+          // ===== SHEET 2: KOMPUTER ROOM =====
+          const kompRows = [];
+          kompRows.push(['No', 'Nama Room', 'RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor', 'TV', 'HDMI',
+            'Kerusakan', 'Tindakan'
+          ]);
+          CHECKLIST_ROOMS.forEach((room, i) => {
+            const id = i + 1;
+            const d = checklistData.komputerRoom?.[id] || {};
+            const row = [id, d.nama || room.name];
+            ['ram', 'storage', 'motherboard', 'psu', 'mouse', 'keyboard', 'monitor', 'tv', 'hdmi'].forEach(comp => {
+              const val = d[comp] || {};
+              row.push(val.B ? 'B' : (val.R ? 'R' : ''));
+            });
+            row.push(d.kerusakan || '', d.tindakan || '');
+            kompRows.push(row);
+          });
+          const kompWs = XLSX.utils.aoa_to_sheet(kompRows);
+          XLSX.utils.book_append_sheet(wb, kompWs, 'Komputer Room');
+
+          // ===== SHEET 3: KASIR =====
+          const kasirRows = [];
+          kasirRows.push(['No', 'Nama PC', 'RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor', 'Kerusakan',
+            'Tindakan'
+          ]);
+          ['Kasir Utama', 'Kasir 2', 'Kasir 3'].forEach((nama, i) => {
+            const id = i + 1;
+            const d = checklistData.kasir?.[id] || {};
+            const row = [id, d.nama || nama];
+            ['ram', 'storage', 'motherboard', 'psu', 'mouse', 'keyboard', 'monitor'].forEach(comp => {
+              const val = d[comp] || {};
+              row.push(val.B ? 'B' : (val.R ? 'R' : ''));
+            });
+            row.push(d.kerusakan || '', d.tindakan || '');
+            kasirRows.push(row);
+          });
+          const kasirWs = XLSX.utils.aoa_to_sheet(kasirRows);
+          XLSX.utils.book_append_sheet(wb, kasirWs, 'Kasir');
+
+          // ===== SHEET 4: SERVER =====
+          const serverRows = [];
+          serverRows.push(['No', 'Nama Server', 'RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor', 'Kerusakan',
+            'Tindakan'
+          ]);
+          const d = checklistData.server?.[1] || {};
+          const row = [1, d.nama || 'Server Utama'];
+          ['ram', 'storage', 'motherboard', 'psu', 'mouse', 'keyboard', 'monitor'].forEach(comp => {
+            const val = d[comp] || {};
+            row.push(val.B ? 'B' : (val.R ? 'R' : ''));
+          });
+          row.push(d.kerusakan || '', d.tindakan || '');
+          serverRows.push(row);
+          const serverWs = XLSX.utils.aoa_to_sheet(serverRows);
+          XLSX.utils.book_append_sheet(wb, serverWs, 'Server');
+
+          // ===== SHEET 5: JARINGAN =====
+          const jaringRows = [];
+          jaringRows.push(['No', 'Perangkat', 'Item Dicek', 'Kondisi', 'Kerusakan', 'Tindakan']);
+          const items = ['Router MikroTik', 'Hub / Switch', 'CCTV 16 Ch (1)', 'CCTV 16 Ch (2)', 'CCTV 16 Ch (3)',
+            'Jaringan Ke Komputer Room'
+          ];
+          items.forEach((nama, i) => {
+            const id = i + 1;
+            const d = checklistData.jaringan?.[id] || {};
+            const row = [id, d.perangkat || nama, d.item || '...'];
+            const kondisi = d.kondisi || {};
+            row.push(kondisi.B ? 'B' : (kondisi.R ? 'R' : ''));
+            row.push(d.kerusakan || '', d.tindakan || '');
+            jaringRows.push(row);
+          });
+          const jaringWs = XLSX.utils.aoa_to_sheet(jaringRows);
+          XLSX.utils.book_append_sheet(wb, jaringWs, 'Jaringan');
+
+          // ===== SHEET 6: RECAP =====
+          const recapRows = [];
+          recapRows.push(['No', 'Perangkat', 'Komponen Rusak', 'Deskripsi', 'Prioritas', 'Tindakan', 'Status']);
+          for (let i = 1; i <= 5; i++) {
+            const d = checklistData.recap?.[i] || {};
+            const row = [i, d.perangkat || '', d.komponen || '', d.deskripsi || '', d.prioritas || '', d.tindakan || ''];
+            const status = d.status || {};
+            row.push(status.Selesai ? 'Selesai' : (status.Proses ? 'Proses' : ''));
+            recapRows.push(row);
+          }
+          const recapWs = XLSX.utils.aoa_to_sheet(recapRows);
+          XLSX.utils.book_append_sheet(wb, recapWs, 'Recap');
+
+          // ===== SHEET 7: INFO =====
+          const infoRows = [
+            ['Info Database'],
+            ['Tanggal Export', new Date().toISOString()],
+            ['Lokasi', checklistData.lokasi || 'Karaoke BSC Blondo'],
+            ['Pemeriksa', checklistData.pemeriksa || ''],
+            ['Start Date', checklistData.startDate || ''],
+            ['End Date', checklistData.endDate || ''],
+            ['Notes', checklistData.notes || ''],
+            ['Total Hari Data', Object.keys(allKpiData).length],
+            ['Total Room', ROOMS.length],
+            ['Total Komponen KPI', KPI_COMPONENTS.length]
+          ];
+          const infoWs = XLSX.utils.aoa_to_sheet(infoRows);
+          XLSX.utils.book_append_sheet(wb, infoWs, 'Info');
+
+          const dateStr = new Date().toISOString().split('T')[0];
+          XLSX.writeFile(wb, `kpi_bsc_full_data_${dateStr}.xlsx`);
+          showToast('✅ Export Excel lengkap berhasil! Semua data tersimpan dalam 1 file.', 'success');
+        } catch (e) {
+          console.error(e);
+          showToast('❌ Gagal export Excel: ' + e.message, 'error');
+        }
+      };
+
+      // ==================== IMPORT ALL FROM EXCEL ====================
+      window.importAllFromExcel = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.name.match(/\.(xlsx|xls)$/)) {
+          showToast('❌ File harus berekstensi .xlsx atau .xls', 'error');
+          document.getElementById('excelInput').value = '';
+          return;
+        }
+
+        if (!confirm('⚠️ Semua data saat ini akan ditimpa! Lanjutkan?')) {
+          document.getElementById('excelInput').value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+
+            allKpiData = {};
+            resetChecklistData();
+
+            // Read KPI Data
+            const kpiSheet = workbook.Sheets['KPI Data'];
+            if (kpiSheet) {
+              const json = XLSX.utils.sheet_to_json(kpiSheet);
+              json.forEach(row => {
+                const date = row['Tanggal'];
+                const roomName = row['Room'];
+                if (!date || !roomName) return;
+
+                const room = ROOMS.find(r => r.name === roomName);
+                if (!room) return;
+
+                if (!allKpiData[date]) {
+                  allKpiData[date] = {};
+                  ROOMS.forEach(r => {
+                    const inds = [];
+                    Object.entries(KPI_CATEGORIES).forEach(([cat, comps]) => {
+                      comps.forEach(c => inds.push({ category: cat, component: c,
+                        score: DEFAULT_SCORE }));
+                    });
+                    allKpiData[date][r.id] = { roomId: r.id, roomName: r.name, indicators: inds };
+                  });
+                }
+
+                const roomData = allKpiData[date][room.id];
+                if (roomData && roomData.indicators) {
+                  KPI_COMPONENTS.forEach(comp => {
+                    const ind = roomData.indicators.find(i => i.component === comp);
+                    if (ind) {
+                      const val = parseFloat(row[comp]);
+                      if (!isNaN(val)) ind.score = Math.min(100, Math.max(0, val));
+                    }
+                  });
+                }
+              });
+              saveKpi();
+            }
+
+            // Read Komputer Room
+            const kompSheet = workbook.Sheets['Komputer Room'];
+            if (kompSheet) {
+              const json = XLSX.utils.sheet_to_json(kompSheet);
+              json.forEach(row => {
+                const no = row['No'];
+                if (!no) return;
+                const data = {};
+                data.nama = row['Nama Room'] || '';
+                ['RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor', 'TV', 'HDMI'].forEach(comp => {
+                  const val = row[comp] || '';
+                  const obj = {};
+                  if (val === 'B') obj.B = true;
+                  else if (val === 'R') obj.R = true;
+                  data[comp.toLowerCase()] = obj;
+                });
+                data.kerusakan = row['Kerusakan'] || '';
+                data.tindakan = row['Tindakan'] || '';
+                checklistData.komputerRoom[no] = data;
+              });
+            }
+
+            // Read Kasir
+            const kasirSheet = workbook.Sheets['Kasir'];
+            if (kasirSheet) {
+              const json = XLSX.utils.sheet_to_json(kasirSheet);
+              json.forEach(row => {
+                const no = row['No'];
+                if (!no) return;
+                const data = {};
+                data.nama = row['Nama PC'] || '';
+                ['RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor'].forEach(comp => {
+                  const val = row[comp] || '';
+                  const obj = {};
+                  if (val === 'B') obj.B = true;
+                  else if (val === 'R') obj.R = true;
+                  data[comp.toLowerCase()] = obj;
+                });
+                data.kerusakan = row['Kerusakan'] || '';
+                data.tindakan = row['Tindakan'] || '';
+                checklistData.kasir[no] = data;
+              });
+            }
+
+            // Read Server
+            const serverSheet = workbook.Sheets['Server'];
+            if (serverSheet) {
+              const json = XLSX.utils.sheet_to_json(serverSheet);
+              json.forEach(row => {
+                const no = row['No'];
+                if (!no) return;
+                const data = {};
+                data.nama = row['Nama Server'] || '';
+                ['RAM', 'Storage', 'Mobo', 'PSU', 'Mouse', 'Keyboard', 'Monitor'].forEach(comp => {
+                  const val = row[comp] || '';
+                  const obj = {};
+                  if (val === 'B') obj.B = true;
+                  else if (val === 'R') obj.R = true;
+                  data[comp.toLowerCase()] = obj;
+                });
+                data.kerusakan = row['Kerusakan'] || '';
+                data.tindakan = row['Tindakan'] || '';
+                checklistData.server[no] = data;
+              });
+            }
+
+            // Read Jaringan
+            const jaringSheet = workbook.Sheets['Jaringan'];
+            if (jaringSheet) {
+              const json = XLSX.utils.sheet_to_json(jaringSheet);
+              json.forEach(row => {
+                const no = row['No'];
+                if (!no) return;
+                const data = {};
+                data.perangkat = row['Perangkat'] || '';
+                data.item = row['Item Dicek'] || '';
+                const kondisi = row['Kondisi'] || '';
+                const obj = {};
+                if (kondisi === 'B') obj.B = true;
+                else if (kondisi === 'R') obj.R = true;
+                data.kondisi = obj;
+                data.kerusakan = row['Kerusakan'] || '';
+                data.tindakan = row['Tindakan'] || '';
+                checklistData.jaringan[no] = data;
+              });
+            }
+
+            // Read Recap
+            const recapSheet = workbook.Sheets['Recap'];
+            if (recapSheet) {
+              const json = XLSX.utils.sheet_to_json(recapSheet);
+              json.forEach(row => {
+                const no = row['No'];
+                if (!no) return;
+                const data = {};
+                data.perangkat = row['Perangkat'] || '';
+                data.komponen = row['Komponen Rusak'] || '';
+                data.deskripsi = row['Deskripsi'] || '';
+                data.prioritas = row['Prioritas'] || '';
+                data.tindakan = row['Tindakan'] || '';
+                const status = row['Status'] || '';
+                const obj = {};
+                if (status === 'Selesai') obj.Selesai = true;
+                else if (status === 'Proses') obj.Proses = true;
+                data.status = obj;
+                checklistData.recap[no] = data;
+              });
+            }
+
+            // Read Info
+            const infoSheet = workbook.Sheets['Info'];
+            if (infoSheet) {
+              const json = XLSX.utils.sheet_to_json(infoSheet, { header: 1 });
+              json.forEach(row => {
+                if (row[0] === 'Lokasi') checklistData.lokasi = row[1] || '';
+                else if (row[0] === 'Pemeriksa') checklistData.pemeriksa = row[1] || '';
+                else if (row[0] === 'Start Date') checklistData.startDate = row[1] || '';
+                else if (row[0] === 'End Date') checklistData.endDate = row[1] || '';
+                else if (row[0] === 'Notes') checklistData.notes = row[1] || '';
+              });
+            }
+
+            saveChecklistSilent();
+            renderDashboard();
+            renderInputTable();
+            renderChecklist();
+            populateWeeksAndMonths();
+            updateBackupCount();
+
+            showToast('✅ Import Excel lengkap berhasil! Semua data di-restore.', 'success');
+            document.getElementById('excelInput').value = '';
+          } catch (err) {
+            console.error(err);
+            showToast('❌ Gagal import Excel: ' + err.message, 'error');
+            document.getElementById('excelInput').value = '';
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      };
+
+      // ==================== EXPORT ALL TO JSON ====================
+      window.exportAllToJSON = function() {
+        try {
+          if (!document.getElementById('pageInput').classList.contains('hidden')) collectKpiFromTable();
+          if (!document.getElementById('pageChecklist').classList.contains('hidden')) collectChecklistFromUI();
+
+          const dbData = {
+            version: '3.0',
+            exportedAt: new Date().toISOString(),
+            kpiData: allKpiData,
+            checklistData: checklistData,
+            metadata: {
+              totalDays: Object.keys(allKpiData).length,
+              rooms: ROOMS.length,
+              kpiComponents: KPI_COMPONENTS.length,
+            }
+          };
+
+          const jsonStr = JSON.stringify(dbData, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const dateStr = new Date().toISOString().split('T')[0];
+          a.download = `kpi_bsc_full_backup_${dateStr}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          showToast('✅ Export JSON lengkap berhasil! Semua data dalam 1 file.', 'success');
+        } catch (e) {
+          showToast('❌ Gagal export JSON: ' + e.message, 'error');
+        }
+      };
+
+      // ==================== IMPORT ALL FROM JSON ====================
+      window.importAllFromJSON = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.name.endsWith('.json')) {
+          showToast('❌ File harus berekstensi .json', 'error');
+          document.getElementById('fileInput').value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const dbData = JSON.parse(e.target.result);
+            if (!dbData.kpiData || !dbData.checklistData) {
+              throw new Error('Format file tidak valid');
+            }
+
+            if (!confirm('⚠️ Semua data saat ini akan ditimpa! Lanjutkan?')) {
+              document.getElementById('fileInput').value = '';
+              return;
+            }
+
+            allKpiData = dbData.kpiData;
+            checklistData = dbData.checklistData;
+            saveKpi();
+            saveChecklistSilent();
+
+            renderDashboard();
+            renderInputTable();
+            renderChecklist();
+            populateWeeksAndMonths();
+            updateBackupCount();
+
+            showToast('✅ Import JSON lengkap berhasil! Semua data di-restore.', 'success');
+            document.getElementById('fileInput').value = '';
+          } catch (err) {
+            showToast('❌ Gagal import JSON: ' + err.message, 'error');
+            document.getElementById('fileInput').value = '';
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      // ==================== INIT ====================
+      loadData();
+      applyDarkMode(isDarkMode);
+
+      document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('inputDatePicker').value = today;
+
+      populateWeeksAndMonths();
+      renderDashboard();
+      renderInputTable();
+      renderChecklist();
+
+      window.addEventListener('beforeunload', function() {
+        if (!document.getElementById('pageInput').classList.contains('hidden')) {
+          try { collectKpiFromTable(); } catch (e) {}
+        }
+        if (!document.getElementById('pageChecklist').classList.contains('hidden')) {
+          try {
+            collectChecklistFromUI();
+            localStorage.setItem(STORAGE_CHECKLIST, JSON.stringify(checklistData));
+          } catch (e) {}
+        }
+        stopSlide();
+      });
+
+    })();
+  </script>
+</body>
+</html>
